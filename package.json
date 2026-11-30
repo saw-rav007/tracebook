@@ -1,0 +1,55 @@
+{
+  "name": "tracebook",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "next dev -p 3103",
+    "build": "next build",
+    "start": "next start -p 3103",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p packages/sdk",
+    "test": "vitest run",
+    "e2e": "node ../_tools/heavy-lock.mjs -- playwright test",
+    "seed": "tsx scripts/seed.ts",
+    "keys": "node scripts/keys.mjs",
+    "proof": "node ../_tools/heavy-lock.mjs -- node scripts/proof.mjs",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.8",
+    "@neondatabase/serverless": "^1.0.1",
+    "drizzle-orm": "^0.45.4",
+    "fflate": "^0.8.2",
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^3.2.4",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.35",
+    "eslint-config-next": "^15.5.4",
+    "eslint-plugin-security": "^3.0.1",
+    "postcss": "^8.5.34",
+    "prettier": "^3.6",
+    "tailwindcss": "^4.1.13",
+    "tsx": "^4.20",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "overrides": {
+    "postcss": "$postcss"
+  }
+}
