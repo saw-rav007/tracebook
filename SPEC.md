@@ -1,0 +1,65 @@
+# TraceBook: SPEC
+
+**Concept build** by Shipwright Labs. Pillars: **Data integrity + Security**. Port 3103.
+
+## The problem it proves we solve
+Teams shipping AI features increasingly have to show *what the system did and why*: which
+prompt, which retrieved documents, which model, what output, and whether a human overrode it.
+The EU AI Act asks high-risk systems to log events automatically (Art. 12), deployers to keep
+those logs (Art. 26(6), at least six months), and AI interactions to be disclosed (Art. 50,
+applying from August 2026). Ordinary application logs are mutable and incomplete. TraceBook shows
+an engineered answer: a tamper-evident, append-only decision log with an exportable evidence pack
+anyone can verify offline.
+
+*Not legal advice; the mapping table helps produce evidence, it doesn't certify compliance.*
+
+## What it is
+1. **SDK** (`packages/sdk`, TypeScript): `tracebook.record(event)` and a `withTrace()` wrapper
+   around an LLM call; batches, retries with idempotency keys, signs requests (HMAC).
+2. **Ingest API** `POST /api/v1/events` (per-tenant API key, HMAC signature, zod schema,
+   redaction at ingest, idempotent).
+3. **Store**: append-only, per-tenant **hash chain** + periodic **Ed25519-signed checkpoints**.
+4. **Viewer**: search decisions, timeline per decision, human-override diffs, chain status.
+5. **Evidence pack export**: a zip with events (JSONL), chain proofs, checkpoints, public key,
+   a standalone `verify.mjs` (no dependencies) and an Art. 12 / 26 / 50 mapping table.
+6. **Demo traffic source**: "Fairway Lending pre-screen assistant" (fictional), a mock-LLM
+   assistant that pre-screens synthetic loan enquiries (credit scoring is an Annex III high-risk
+   area, which makes the example realistic) and logs every step through the SDK, including
+   human reviewer overrides.
+
+## Event model (v1)
+`decision_id, tenant, system_id, system_version, kind: input|retrieval|model_call|tool_call|output|human_review|disclosure, actor (system|user|reviewer pseudonym), model {provider, name, version, params}, payload (redacted), payload_sha256 (of unredacted, salted per tenant), occurred_at, idempotency_key`.
+
+## Screens
+| Screen | Purpose |
+|---|---|
+| `/` | What TraceBook is, headline proof numbers, honesty/legal note |
+| `/demo` | Run the Fairway pre-screen on synthetic enquiries; reviewer can override |
+| `/decisions` | Search/filter (system, outcome, overridden, date) |
+| `/decisions/[id]` | Timeline: input → retrieval → model call → output → human review, with diffs |
+| `/integrity` | Chain head, checkpoints, "Verify now", demo tamper toggle → break shown at seq N |
+| `/export` | Build an evidence pack for a date range; download zip; instructions to verify offline |
+| `/docs` | SDK quick start, event schema, Art. 12/26/50 mapping |
+
+## Acceptance criteria
+- A1 Events are append-only at the DB level (UPDATE/DELETE fail); corrections are new events.
+- A2 Randomised tamper suite (≥ 500 cases: modify, delete, insert, reorder, truncate tail,
+  forge checkpoint) → **100% detected**, with the first bad seq reported correctly.
+- A3 Truncating the tail after a checkpoint is detected via the signed checkpoint.
+- A4 Evidence pack verifies with `node verify.mjs pack.zip` on a machine without the app; a
+  1-byte change in the pack makes it fail.
+- A5 Ingest is idempotent (same idempotency key = one event) and rejects bad signatures and
+  schema violations with clear errors; replayed signatures outside a 5-minute window are rejected.
+- A6 Redaction at ingest removes configured PII patterns (email, phone, IBAN-like) before storage;
+  raw is never stored; tests prove it.
+- A7 Ingest throughput ≥ 1,000 events/s batched on PGlite on this laptop; p95 single-event
+  ingest < 50 ms.
+- A8 Lighthouse mobile median ≥ 95, accessibility 100.
+
+## Proof (`domain`)
+`tamperCases`, `tamperDetected`, `checkpointForgeryDetected`, `exportVerifies`,
+`ingestEventsPerSec`, `ingestP95Ms`, `redactionTests`, `eventsInDemoDataset`.
+
+## Out of scope
+Real model calls by default; multi-region storage; formal legal mapping beyond the table;
+WORM storage products (documented as the production upgrade path in RUNBOOK).
