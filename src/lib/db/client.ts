@@ -1,11 +1,17 @@
-// The Node filesystem path keeps this module out of client bundles.
-import { resolve } from "node:path";
-import { PGlite } from "@electric-sql/pglite";
-import { neon } from "@neondatabase/serverless";
-import { drizzle as drizzleNeon } from "drizzle-orm/neon-http";
-import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
-import { env } from "../env";
-import * as schema from "./schema";
+// Server-only: picks the Postgres driver by environment.
+//   DATABASE_URL set  -> Neon over WebSocket Pool (drizzle-orm/neon-serverless). Interactive
+//                        transactions are required: the chain append takes an advisory lock,
+//                        reads the head and inserts in one transaction (neon-http cannot).
+//   tests (VITEST)    -> in-memory PGlite
+//   otherwise         -> PGlite persisted in .data/pglite (gitignored)
+import { resolve } from 'node:path';
+import { PGlite } from '@electric-sql/pglite';
+import { Pool, neonConfig } from '@neondatabase/serverless';
+import { drizzle as drizzleNeon } from 'drizzle-orm/neon-serverless';
+import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
+import ws from 'ws';
+import { env } from '../env';
+import * as schema from './schema';
 
 export function createMemoryDb() {
   const pg = new PGlite();
@@ -13,22 +19,25 @@ export function createMemoryDb() {
   return { db, pg };
 }
 
-function createDefaultDb() {
+export type DbHandle =
+  | { driver: 'pglite'; db: ReturnType<typeof drizzlePglite<typeof schema>> }
+  | { driver: 'neon'; db: ReturnType<typeof drizzleNeon<typeof schema>> };
+
+function createDefault(): DbHandle {
   if (env.DATABASE_URL) {
-    return drizzleNeon(neon(env.DATABASE_URL), { schema });
+    neonConfig.webSocketConstructor = ws;
+    return { driver: 'neon', db: drizzleNeon(new Pool({ connectionString: env.DATABASE_URL }), { schema }) };
   }
-
-  if (process.env.VITEST) {
-    return createMemoryDb().db;
-  }
-
-  return drizzlePglite(new PGlite(resolve(".data/pglite")), { schema });
+  if (process.env.VITEST) return { driver: 'pglite', db: createMemoryDb().db };
+  return { driver: 'pglite', db: drizzlePglite(new PGlite(resolve('.data/pglite')), { schema }) };
 }
 
-const dbCache = globalThis as typeof globalThis & {
-  tracebookDb?: ReturnType<typeof createDefaultDb>;
-};
+const cache = globalThis as typeof globalThis & { tracebookDb?: DbHandle };
+
+export function getDbHandle(): DbHandle {
+  return (cache.tracebookDb ??= createDefault());
+}
 
 export function getDb() {
-  return (dbCache.tracebookDb ??= createDefaultDb());
+  return getDbHandle().db;
 }

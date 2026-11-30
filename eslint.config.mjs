@@ -25,6 +25,11 @@ const config = [
       "security/detect-object-injection": "off",
     },
   },
+  {
+    // CLI tools: reading/writing the path the operator passes is their job.
+    files: ["scripts/**", "src/lib/export/verify.mjs"],
+    rules: { "security/detect-non-literal-fs-filename": "off" },
+  },
 ];
 
 export default config;
