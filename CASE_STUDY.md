@@ -39,8 +39,10 @@ _Numbers are filled from `proof/proof.json` after `npm run proof`._
 - It is not a compliance product. The Art. 12/26/50 table maps evidence to articles; whether those
   articles apply and are satisfied is a legal question.
 - Triggers stop mistakes and least-privileged roles, not a database owner. Owner-level changes are
-  *detected* (chain + checkpoints), not prevented. Events after the latest checkpoint are protected
-  by the chain only until the next checkpoint (every 500 events, hourly, and on every export).
+  *detected* (chain + checkpoints), not prevented. Events newer than the latest checkpoint are
+  covered by the chain alone until a signed head (every 500 events, hourly, on every export)
+  covers them; an owner-level rewrite inside that window is undetectable unless a signed head
+  was held outside the database.
 - An evidence pack proves integrity only against a signing key you trust: pin the key id obtained
   out of band (`--expect-key`).
 - Pattern-based redaction misses free-text personal data such as names and addresses.
