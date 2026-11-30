@@ -14,6 +14,10 @@ describe('randomised tamper suite', () => {
     expect(s.checkpointForgeryDetected).toBe(s.checkpointForgeryCases);
     expect(s.truncationDetected).toBe(s.truncationCases);
   });
+  it('reports the known undetectable window separately (unsealed tail rewritten, then exported)', () => {
+    expect(s.undetectableWindowCases).toBeGreaterThan(3);
+    expect(s.undetectableWindowUndetected).toBe(s.undetectableWindowCases);
+  });
   it('raises no false alarms on untouched chains', () => {
     expect(s.controlCases).toBeGreaterThan(50);
     expect(s.controlFalsePositives).toBe(0);

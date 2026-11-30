@@ -45,7 +45,7 @@ export const ATTACKS = [
   'forge_checkpoint_spoofed_key_id',
   'forge_checkpoint_signature_bytes',
   'rewrite_and_resign',
-  'rewrite_tail_after_export',
+  'rewrite_after_sealed_export',
 ] as const;
 export type Attack = (typeof ATTACKS)[number];
 export const CHECKPOINT_FORGERY: ReadonlySet<Attack> = new Set([
@@ -255,10 +255,9 @@ function applyAttack(attack: Attack, f: Fixture, r: Rng): Omit<TamperCase, 'id'>
       c.signature = sig.toString('base64');
       return done(clone(f.rows), cps, 'bad_checkpoint', c.seq);
     }
-    case 'rewrite_tail_after_export': {
-      // Events newer than the last periodic checkpoint, then an export seals the head (seq n).
-      // Afterwards the attacker rewrites part of that tail and re-hashes everything after it.
-      // The export's head checkpoint is the only thing that catches this; it is reported there.
+    case 'rewrite_after_sealed_export': {
+      // An export sealed the head (seq n) BEFORE the attacker rewrote events newer than the last
+      // periodic checkpoint. The previously exported signed head is what catches it.
       const sealed = lastCp === n ? cps : [...cps, sign(f.key, f.rows, n)];
       const k = r.int(Math.min(n, lastCp + 1), n);
       const contents = f.contents.map((c) => ({ ...c }));
@@ -292,6 +291,23 @@ export interface CaseResult {
   kindCorrect: boolean;
 }
 
+/**
+ * Known limit, reported separately and never counted as detected or failed: an owner-level
+ * attacker rewrites events newer than the latest signed checkpoint BEFORE any signed head covers
+ * them (then an export would sign the forged head). Only a signed head taken earlier and held
+ * outside the database could catch it. Expected result: undetected.
+ */
+function unsealedTailRewrite(f: Fixture, r: Rng): { rows: ChainRow[]; checkpoints: Checkpoint[] } | null {
+  const n = f.rows.length;
+  const lastCp = f.checkpoints.at(-1)?.seq ?? 0;
+  if (lastCp >= n) return null;
+  const k = r.int(lastCp + 1, n);
+  const contents = f.contents.map((c) => ({ ...c }));
+  contents[k - 1] = { ...contents[k - 1]!, payload: { rewritten_before_seal: true, step: k } };
+  const rows = linkChain(contents);
+  return { rows, checkpoints: [...f.checkpoints, sign(f.key, rows, n)] }; // the export seals the forged head
+}
+
 export interface SuiteSummary {
   seed: number;
   cases: number;
@@ -304,6 +320,9 @@ export interface SuiteSummary {
   truncationDetected: number;
   controlCases: number;
   controlFalsePositives: number;
+  /** Known-limit cases (unsealed tail rewritten, then exported). Not part of cases/detected. */
+  undetectableWindowCases: number;
+  undetectableWindowUndetected: number;
   byAttack: Record<string, { cases: number; detected: number; seqCorrect: number }>;
   failures: CaseResult[];
   ms: number;
@@ -321,6 +340,8 @@ export function runTamperSuite(opts: { cases: number; seed: number; verifier?: V
   const results: CaseResult[] = [];
   let controlCases = 0;
   let controlFalsePositives = 0;
+  let windowCases = 0;
+  let windowUndetected = 0;
 
   for (let id = 1; results.length < opts.cases; id++) {
     const f = fixture(r, key);
@@ -328,6 +349,13 @@ export function runTamperSuite(opts: { cases: number; seed: number; verifier?: V
     if (id % 10 === 0) {
       controlCases++;
       if (!verifier(f.rows, f.checkpoints, pub, { tenantId: TENANT }).ok) controlFalsePositives++;
+    }
+    if (id % ATTACKS.length === 0) {
+      const w = unsealedTailRewrite(f, r);
+      if (w) {
+        windowCases++;
+        if (verifier(w.rows, w.checkpoints, pub, { tenantId: TENANT }).ok) windowUndetected++;
+      }
     }
     const attack = ATTACKS[(id - 1) % ATTACKS.length]!; // balanced coverage
     const c = applyAttack(attack, f, r);
@@ -366,6 +394,8 @@ export function runTamperSuite(opts: { cases: number; seed: number; verifier?: V
     truncationDetected: tr.filter((x) => x.detected).length,
     controlCases,
     controlFalsePositives,
+    undetectableWindowCases: windowCases,
+    undetectableWindowUndetected: windowUndetected,
     byAttack,
     failures: results.filter((x) => !x.detected || !x.seqCorrect || !x.kindCorrect).slice(0, 20),
     ms: Math.round(performance.now() - t0),

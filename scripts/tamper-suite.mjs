@@ -13,7 +13,7 @@ writeFileSync(new URL('../proof/tamper.json', import.meta.url), JSON.stringify(s
 console.log(
   `tamper suite: ${s.detected}/${s.cases} detected, first-bad-seq correct ${s.seqCorrect}/${s.cases}, ` +
     `kind correct ${s.kindCorrect}/${s.cases}, checkpoint forgery ${s.checkpointForgeryDetected}/${s.checkpointForgeryCases}, ` +
-    `truncation ${s.truncationDetected}/${s.truncationCases}, false alarms ${s.controlFalsePositives}/${s.controlCases} (${s.ms} ms, seed ${seed})`,
+    `truncation ${s.truncationDetected}/${s.truncationCases}, false alarms ${s.controlFalsePositives}/${s.controlCases}, known-limit window ${s.undetectableWindowUndetected}/${s.undetectableWindowCases} undetected as expected (${s.ms} ms, seed ${seed})`,
 );
 if (s.failures.length) {
   console.error(JSON.stringify(s.failures.slice(0, 5), null, 2));
