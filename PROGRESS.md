@@ -26,3 +26,14 @@
   `postInvoice` path and scorecard metric logic. Slice 8/10 prompts must be re-checked against the
   new screens and metrics (they still mention Fairway, /decisions filters by outcome, etc.).
 - Still paused until the coordinator resumes this session.
+
+## 2026-11-30 resumed (Opus slot)
+- Verified: ingest auth + rate-limit + SDK tests 39/39 (lead auth fixes now verified).
+- Done [lead]: `src/lib/invoice/{types,checks,posting,scorecard}.ts`, migration `0002_invoice_ap.sql`,
+  `tests/invoice-lead.test.ts` (26 tests: every check, approvals, postInvoice refusals incl. crafted
+  rows, DB guards, balance trigger, concurrency, scorecard math). Tenant renamed `northbeam-demo`.
+  Decision log updated. Commit 51b888e.
+- In progress: slice 7 [codex] (fixtures generator, mock extractor, pipeline, /demo, /review,
+  /scorecard, scripts/scorecard.mjs). Prompt in session scratchpad `slice7.txt`.
+- Next: review slice 7, rewrite slice 8/10 prompts for Northbeam (routes from slice 7), run them,
+  full DoD gate.
