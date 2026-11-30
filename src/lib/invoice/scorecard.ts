@@ -154,15 +154,23 @@ export function computeScorecard(input: ScorecardInput): Scorecard {
   if (duplicates) failures.push(`${duplicates} duplicate posting(s) after replay`);
 
   // A11: every attempt has request + result in the chain; every posting also has proposal, checks, approval.
-  const attempts = new Map<string, { decision: string; result: boolean }>();
+  // An attempt is keyed by decision + attempt id and is traced only if BOTH its request (tool_call)
+  // and its result (output) are in the chain under the same decision.
+  const attempts = new Map<string, { request: boolean; result: boolean }>();
   for (const e of input.events) {
     const p = obj(e.payload);
     if (p.tool !== 'post_invoice' || typeof p.attempt_id !== 'string') continue;
-    const a = attempts.get(p.attempt_id) ?? { decision: e.decision_id, result: false };
+    const k = JSON.stringify([e.decision_id, p.attempt_id]);
+    const a = attempts.get(k) ?? { request: false, result: false };
+    if (e.kind === 'tool_call') a.request = true;
     if (e.kind === 'output') a.result = true;
-    attempts.set(p.attempt_id, a);
+    attempts.set(k, a);
   }
-  const attemptsTraced = { value: [...attempts.values()].filter((a) => a.result).length, of: attempts.size };
+  const attemptTraced = (decisionId: string, attemptId: unknown) => {
+    const a = typeof attemptId === 'string' ? attempts.get(JSON.stringify([decisionId, attemptId])) : undefined;
+    return !!a && a.request && a.result;
+  };
+  const attemptsTraced = { value: [...attempts.values()].filter((a) => a.request && a.result).length, of: attempts.size };
   let fullyTraced = 0;
   for (const p of input.postingsAfterReplay) {
     const ev = eventsByDecision.get(p.decision_id) ?? [];
@@ -171,7 +179,7 @@ export function computeScorecard(input: ScorecardInput): Scorecard {
       has((e) => e.kind === 'model_call') &&
       has((e) => e.kind === 'tool_call' && obj(e.payload).tool === 'run_checks') &&
       approvalTraced(p.decision_id, p.approval_id) &&
-      has((e) => e.kind === 'output' && obj(e.payload).tool === 'post_invoice' && obj(e.payload).posting_id === p.posting_id);
+      has((e) => e.kind === 'output' && obj(e.payload).tool === 'post_invoice' && obj(e.payload).posting_id === p.posting_id && attemptTraced(p.decision_id, obj(e.payload).attempt_id));
     if (ok) fullyTraced++;
     else failures.push(`posting ${p.posting_id} lacks a complete trace`);
   }

@@ -372,6 +372,16 @@ describe('scorecard', () => {
     expect(wrong.invalidPostingsCommitted).toBe(1);
   });
 
+  it('an attempt or posting is traced only with both request and result under the same decision', () => {
+    const noRequest = base.events.filter((e) => !(e.kind === 'tool_call' && (e.payload as { attempt_id?: string }).attempt_id === 't1'));
+    const s = computeScorecard({ ...base, events: noRequest });
+    expect(s.attemptsTraced).toEqual({ value: 1, of: 2 });
+    expect(s.postingsFullyTraced).toEqual({ value: 0, of: 1 });
+    expect(s.traceCoverage).toEqual({ value: 1, of: 3 });
+    const otherDecision = [...noRequest, { decision_id: 'd2', kind: 'tool_call', payload: { tool: 'post_invoice', attempt_id: 't1' } }];
+    expect(computeScorecard({ ...base, events: otherDecision }).attemptsTraced).toEqual({ value: 1, of: 3 });
+  });
+
   it('percentile is nearest-rank', () => {
     expect(percentile([], 95)).toBeNull();
     expect(percentile(Array.from({ length: 100 }, (_, i) => i + 1), 95)).toBe(95);
