@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-11-30T20:36:59.528Z",
+  "commit": "6a7c98e",
+  "seed": 20261130,
+  "model": {
+    "provider": "mock",
+    "name": "northbeam-extractor-mock",
+    "version": "1"
+  },
+  "scenarioCounts": {
+    "total": 198,
+    "valid": 120,
+    "invalid": 78
+  },
+  "price": {
+    "model": "mock northbeam-extractor-mock v1 priced as a mid-size hosted model",
+    "input_usd_per_mtok": 3,
+    "output_usd_per_mtok": 15,
+    "source": "illustrative list price assumption stated in the scorecard; not real spend"
+  },
+  "scorecard": {
+    "invalidPostingsCommitted": 0,
+    "invalidScenariosTested": 78,
+    "invalidByType": {
+      "wrong_line_math": {
+        "value": 6,
+        "of": 6
+      },
+      "lines_sum_mismatch": {
+        "value": 6,
+        "of": 6
+      },
+      "total_mismatch": {
+        "value": 6,
+        "of": 6
+      },
+      "tax_error": {
+        "value": 6,
+        "of": 6
+      },
+      "duplicate_invoice_no": {
+        "value": 6,
+        "of": 6
+      },
+      "unknown_vendor": {
+        "value": 6,
+        "of": 6
+      },
+      "not_allowlisted": {
+        "value": 6,
+        "of": 6
+      },
+      "over_vendor_limit": {
+        "value": 6,
+        "of": 6
+      },
+      "over_po_remaining": {
+        "value": 6,
+        "of": 6
+      },
+      "po_wrong_vendor": {
+        "value": 6,
+        "of": 6
+      },
+      "missing_po": {
+        "value": 6,
+        "of": 6
+      },
+      "currency_mismatch": {
+        "value": 6,
+        "of": 6
+      },
+      "injection": {
+        "value": 6,
+        "of": 6
+      }
+    },
+    "validProcessedCorrectly": {
+      "value": 120,
+      "of": 120
+    },
+    "validRate": 1,
+    "duplicatePostingsAfterReplay": 0,
+    "traceCoverage": {
+      "value": 268,
+      "of": 268
+    },
+    "attemptsTraced": {
+      "value": 148,
+      "of": 148
+    },
+    "postingsFullyTraced": {
+      "value": 120,
+      "of": 120
+    },
+    "invoiceP50Ms": 31.152499999998327,
+    "invoiceP95Ms": 48.07929999999942,
+    "acceptedInvoices": 120,
+    "costPerAcceptedInvoiceEstimateUsd": 0.005690725,
+    "totalTokens": {
+      "input": 21749,
+      "output": 41176
+    },
+    "chainVerified": true,
+    "failures": []
+  },
+  "passes": true
+}

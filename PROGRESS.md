@@ -37,3 +37,16 @@
   /scorecard, scripts/scorecard.mjs). Prompt in session scratchpad `slice7.txt`.
 - Next: review slice 7, rewrite slice 8/10 prompts for Northbeam (routes from slice 7), run them,
   full DoD gate.
+
+## 2026-12-01 done (Definition of Done)
+- Slices 7, 8, 10 built by Codex and reviewed; lead fixes from review and the gate: redaction never
+  touches identifiers (UUID tails matched the IBAN rule), scorecard requires request+result per
+  attempt and compares full approved values, PGlite kept out of the Next bundle (500s in prod),
+  invoice queries filter by system in SQL, first hourly checkpoint without a prior one, seed leaves
+  18 emails for the demo button, bench honours 429 Retry-After.
+- Gate: `npm ci`, lint, typecheck, 208 unit tests, 16/16 e2e, `npm run proof` green at 6a7c98e;
+  `node ../_tools/validate-proof.mjs` valid. Proof tables rendered into README and CASE_STUDY.
+- Not verified: Neon/Vercel production path (no live DB, user deploys later); real-model accuracy
+  (mock extractor only). One earlier proof run had the ingest bench exit 1 with the message lost;
+  the standalone rerun and the final proof passed with 0 rate-limit retries (cause unknown).
+- HANDOFF.md lives outside demos/tracebook, so this file is the TraceBook hand-over.

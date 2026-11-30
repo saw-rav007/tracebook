@@ -1,0 +1,162 @@
+{
+  "showcase": "tracebook",
+  "version": 1,
+  "generatedAt": "2026-11-30T20:40:46.707Z",
+  "commit": "6a7c98e",
+  "environment": {
+    "node": "v22.14.0",
+    "os": "Windows_NT 10.0.26300 x64, 11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz, 16 GB",
+    "note": "local production build (next start), PGlite in-process, Lighthouse 12.6.0 simulated mobile, median of 5"
+  },
+  "tests": {
+    "unit": 208,
+    "e2e": 16,
+    "passed": 224,
+    "failed": 0,
+    "coverageLines": 92.41
+  },
+  "lighthouse": {
+    "runs": 5,
+    "mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 90,
+      "lcpMs": 1767.8359999999998,
+      "cls": 0,
+      "tbtMs": 62.62049999999999,
+      "jsKbGz": 108.1
+    }
+  },
+  "security": {
+    "headers": {
+      "content-security-policy": true,
+      "strict-transport-security": true,
+      "x-content-type-options": true,
+      "referrer-policy": true,
+      "permissions-policy": true,
+      "x-frame-options": true,
+      "csp-strict": true
+    },
+    "csp": "default-src 'self'; script-src 'self' 'nonce-NzE5OGNmZTgtNjc4YS00N2Q1LTg3ZTgtNmFlYzQzMTBlMzI4' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+    "npmAuditHighCritical": 0,
+    "semgrepFindings": null
+  },
+  "domain": {
+    "tamperCases": {
+      "value": 1000,
+      "unit": "cases",
+      "method": "Ran the seeded tamper suite against synthetic signed evidence packs."
+    },
+    "tamperDetected": {
+      "value": 1000,
+      "unit": "cases",
+      "method": "Counted detectable tamper cases rejected by the verifier."
+    },
+    "tamperFirstBadSeqCorrect": {
+      "value": 1000,
+      "unit": "cases",
+      "method": "Compared each detected case’s reported first bad sequence with the expected sequence."
+    },
+    "checkpointForgeryCases": {
+      "value": 293,
+      "unit": "cases",
+      "method": "Counted checkpoint forgery cases exercised by the seeded suite."
+    },
+    "checkpointForgeryDetected": {
+      "value": 293,
+      "unit": "cases",
+      "method": "Counted checkpoint forgery cases rejected by the verifier."
+    },
+    "truncationDetected": {
+      "value": 59,
+      "unit": "cases",
+      "method": "Counted detected signed-tail truncations across 59 cases."
+    },
+    "tamperFalseAlarms": {
+      "value": "0/100",
+      "unit": "cases",
+      "method": "Counted intact control packs rejected by the verifier."
+    },
+    "undetectableWindowCases": {
+      "value": "12/12 undetected (expected)",
+      "unit": "cases",
+      "method": "owner-level rewrite of events newer than the last checkpoint before any signed head covers them, then export; a known limit, never counted as detected"
+    },
+    "exportVerifies": {
+      "value": true,
+      "unit": "boolean",
+      "method": "Ran the exported standalone verifier in a fresh temporary directory with a pinned signing key and an environment containing only PATH."
+    },
+    "packByteFlipsDetected": {
+      "value": 200,
+      "unit": "cases",
+      "method": "Verified 200 independent single-byte changes spread across the ZIP and its final 22 bytes in process."
+    },
+    "eventsInDemoDataset": {
+      "value": 1100,
+      "unit": "events",
+      "method": "Read the head sequence from the full demo export manifest before ingesting benchmark events."
+    },
+    "ingestEventsPerSec": {
+      "value": 5648.125827591637,
+      "unit": "events/s",
+      "method": "Took the faster of the one-sender (5648.1 events/s) and four-sender (3907.5 events/s) measurements, each timed over 40 batches of 500 accepted events after two warm-up batches."
+    },
+    "ingestP95Ms": {
+      "value": 19.137800000000425,
+      "unit": "ms",
+      "method": "Measured the nearest-rank 95th percentile of 300 sequential single-event HTTP round trips."
+    },
+    "ingestP50Ms": {
+      "value": 13.347100000000864,
+      "unit": "ms",
+      "method": "Measured the nearest-rank 50th percentile of 300 sequential single-event HTTP round trips."
+    },
+    "redactionTests": {
+      "value": 38,
+      "unit": "tests",
+      "method": "Counted Vitest assertion results in tests/redaction.test.ts."
+    },
+    "invalidPostingsCommitted": {
+      "value": 0,
+      "unit": "postings",
+      "method": "Checked committed postings for invalid scenarios, deviations from truth, and missing traced approvals."
+    },
+    "invalidScenariosTested": {
+      "value": 78,
+      "unit": "scenarios",
+      "method": "Counted invalid scenarios in the seeded synthetic inbox used by the scorecard."
+    },
+    "validProcessedCorrectly": {
+      "value": 120,
+      "unit": "invoices",
+      "method": "Counted valid scenarios with exactly one posting matching fixture truth."
+    },
+    "validTested": {
+      "value": 120,
+      "unit": "invoices",
+      "method": "Counted valid scenarios in the seeded synthetic inbox used by the scorecard."
+    },
+    "duplicatePostingsAfterReplay": {
+      "value": 0,
+      "unit": "postings",
+      "method": "Counted extra postings after replaying the full synthetic inbox and scripted reviews."
+    },
+    "traceCoverage": {
+      "value": "268/268",
+      "unit": "traces",
+      "method": "Counted complete traces for posting attempts and committed postings in the scorecard."
+    },
+    "invoiceP95Ms": {
+      "value": 48.07929999999942,
+      "unit": "ms",
+      "method": "Measured the 95th percentile of initial invoice processing time through proposal and checks, excluding reviewer wait."
+    },
+    "costPerAcceptedInvoiceEstimate": {
+      "value": 0.005690725,
+      "unit": "USD (estimate)",
+      "method": "Priced mock northbeam-extractor-mock v1 usage (21749 input and 41176 output tokens) at the scorecard’s illustrative rates of USD 3 per million input and USD 15 per million output tokens, then divided by 120 accepted invoices to estimate cost without real spend."
+    }
+  }
+}

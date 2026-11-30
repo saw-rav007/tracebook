@@ -1,0 +1,104 @@
+{
+  "seed": 20261130,
+  "cases": 1000,
+  "detected": 1000,
+  "seqCorrect": 1000,
+  "kindCorrect": 1000,
+  "checkpointForgeryCases": 293,
+  "checkpointForgeryDetected": 293,
+  "truncationCases": 59,
+  "truncationDetected": 59,
+  "controlCases": 100,
+  "controlFalsePositives": 0,
+  "undetectableWindowCases": 12,
+  "undetectableWindowUndetected": 12,
+  "byAttack": {
+    "modify_payload": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "modify_field": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "modify_hash": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "delete_gap": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "delete_renumber": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "insert_forged": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "insert_duplicate": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "reorder_lines": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "reorder_renumber": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "truncate_tail": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "rewrite_rehash": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "forge_checkpoint_fields": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "forge_checkpoint_attacker_key": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "forge_checkpoint_spoofed_key_id": {
+      "cases": 59,
+      "detected": 59,
+      "seqCorrect": 59
+    },
+    "forge_checkpoint_signature_bytes": {
+      "cases": 58,
+      "detected": 58,
+      "seqCorrect": 58
+    },
+    "rewrite_and_resign": {
+      "cases": 58,
+      "detected": 58,
+      "seqCorrect": 58
+    },
+    "rewrite_after_sealed_export": {
+      "cases": 58,
+      "detected": 58,
+      "seqCorrect": 58
+    }
+  },
+  "failures": [],
+  "ms": 3543
+}
