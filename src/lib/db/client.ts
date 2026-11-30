@@ -4,7 +4,8 @@
 //                        reads the head and inserts in one transaction (neon-http cannot).
 //   tests (VITEST)    -> in-memory PGlite
 //   otherwise         -> PGlite persisted in $PGLITE_DATA_DIR (default .data/pglite, gitignored)
-import { resolve } from 'node:path';
+import { mkdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { Pool, neonConfig } from '@neondatabase/serverless';
 import { drizzle as drizzleNeon } from 'drizzle-orm/neon-serverless';
@@ -30,6 +31,9 @@ function createDefault(): DbHandle {
   }
   if (process.env.VITEST) return { driver: 'pglite', db: createMemoryDb().db };
   const dir = resolve(process.env.PGLITE_DATA_DIR ?? '.data/pglite');
+  // PGlite creates the dir itself, not its parents. The path comes from server config, not users.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  mkdirSync(dirname(dir), { recursive: true });
   return { driver: 'pglite', db: drizzlePglite(new PGlite(dir), { schema }) };
 }
 
