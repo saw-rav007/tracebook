@@ -47,7 +47,8 @@ async function main() {
     };
   }
 
-  async function send(payload, expected) {
+  let rateLimitedRetries = 0;
+  async function send(payload, expected, attempt = 0) {
     const body = JSON.stringify(payload);
     const ts = String(Math.floor(Date.now() / 1000));
     const signature = createHmac('sha256', secret).update(`${ts}.${body}`).digest('hex');
@@ -61,6 +62,12 @@ async function main() {
     });
     const raw = await response.text();
     const elapsedMs = performance.now() - start;
+    if (response.status === 429 && attempt < 5) {
+      // Honour Retry-After like the SDK does; counted and reported, and the wait is included in wall time.
+      rateLimitedRetries++;
+      await new Promise((r) => setTimeout(r, 1000 * Math.max(1, Number(response.headers.get('Retry-After')) || 1)));
+      return send(payload, expected, attempt + 1);
+    }
     if (response.status !== 200) throw new Error(`Ingest returned HTTP ${response.status}: ${raw.slice(0, 300)}`);
     const { accepted } = JSON.parse(raw);
     if (accepted !== expected) throw new Error(`Expected ${expected} accepted events, got ${accepted}`);
@@ -97,13 +104,14 @@ async function main() {
   if (accepted !== singles) throw new Error('Single-event acceptance counts do not add up');
   latencies.sort((a, b) => a - b);
   const result = {
+    rateLimitedRetries,
     sequential, concurrent, singles, ingestEventsPerSec: Math.max(sequential.eventsPerSec, concurrent.eventsPerSec),
     ingestP50Ms: percentile(latencies, 0.50),
     ingestP95Ms: percentile(latencies, 0.95),
     ingestP99Ms: percentile(latencies, 0.99),
   };
   if (values.json) writeFileSync(values.json, `${JSON.stringify(result, null, 2)}\n`);
-  console.log(`Ingest: 1 sender ${sequential.eventsPerSec.toFixed(1)} events/s, 4 senders ${concurrent.eventsPerSec.toFixed(1)} events/s, single-event p50/p95/p99 ${result.ingestP50Ms.toFixed(2)}/${result.ingestP95Ms.toFixed(2)}/${result.ingestP99Ms.toFixed(2)} ms`);
+  console.log(`Ingest: 1 sender ${sequential.eventsPerSec.toFixed(1)} events/s, 4 senders ${concurrent.eventsPerSec.toFixed(1)} events/s, single-event p50/p95/p99 ${result.ingestP50Ms.toFixed(2)}/${result.ingestP95Ms.toFixed(2)}/${result.ingestP99Ms.toFixed(2)} ms, 429 retries ${rateLimitedRetries}`);
 }
 
 main().catch((error) => {
