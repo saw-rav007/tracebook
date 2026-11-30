@@ -81,3 +81,21 @@ applicant-facing message says it was AI-assisted.
 
 ## Decision log
 - 2026-11-30: JCS canonicalisation, Ed25519 checkpoints, per-tenant chains (coordinator).
+- 2026-11-30: **Prod driver = `drizzle-orm/neon-serverless` (WebSocket Pool), not neon-http**: the
+  advisory-lock append (lock, read head, insert, maybe checkpoint) must be one interactive
+  transaction. DB routes run on the Node runtime, never edge. (lead proposal, coordinator approved)
+- 2026-11-30: **Evidence pack = STORED zip from a deterministic writer** in `verify.mjs` (no fflate).
+  The verifier rebuilds the zip from its entries and requires byte equality (any 1-byte change,
+  incl. headers, fails); `manifest.json` carries Ed25519 over JCS(manifest minus signature);
+  `--expect-key` pins the key fingerprint. The builder imports the writer and JCS from verify.mjs
+  so they cannot drift. (lead proposal, coordinator approved)
+- 2026-11-30: **Honest localisation**: a rewrite from seq k with all later hashes recomputed is
+  reported as `bad_checkpoint` at the first signed checkpoint >= k. Events after the latest
+  checkpoint are protected by the chain alone; protection there depends on a signed head being
+  taken before the attacker acts (checkpoints every 500 events, hourly, and on every export).
+  Tamper suite includes `rewrite_tail_after_export`. Stated on /integrity and in README as a limit.
+  (lead proposal, coordinator approved)
+- 2026-11-30: Lead refinements inside the approved design: DB trigger also refuses any INSERT that
+  does not extend the head (seq = head+1, prev_hash = head hash); ingest verifies the HMAC before
+  revealing timestamp staleness and applies the per-key rate limit after authentication (a
+  pre-auth limiter per client address bounds unauthenticated load).

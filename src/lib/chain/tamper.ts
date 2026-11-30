@@ -45,6 +45,7 @@ export const ATTACKS = [
   'forge_checkpoint_spoofed_key_id',
   'forge_checkpoint_signature_bytes',
   'rewrite_and_resign',
+  'rewrite_tail_after_export',
 ] as const;
 export type Attack = (typeof ATTACKS)[number];
 export const CHECKPOINT_FORGERY: ReadonlySet<Attack> = new Set([
@@ -253,6 +254,16 @@ function applyAttack(attack: Attack, f: Fixture, r: Rng): Omit<TamperCase, 'id'>
       sig[r.int(0, sig.length - 1)]! ^= 1 << r.int(0, 7);
       c.signature = sig.toString('base64');
       return done(clone(f.rows), cps, 'bad_checkpoint', c.seq);
+    }
+    case 'rewrite_tail_after_export': {
+      // Events newer than the last periodic checkpoint, then an export seals the head (seq n).
+      // Afterwards the attacker rewrites part of that tail and re-hashes everything after it.
+      // The export's head checkpoint is the only thing that catches this; it is reported there.
+      const sealed = lastCp === n ? cps : [...cps, sign(f.key, f.rows, n)];
+      const k = r.int(Math.min(n, lastCp + 1), n);
+      const contents = f.contents.map((c) => ({ ...c }));
+      contents[k - 1] = { ...contents[k - 1]!, payload: { rewritten_after_export: true, step: k } };
+      return done(linkChain(contents), sealed, 'bad_checkpoint', sealed.find((c) => c.seq >= k)!.seq);
     }
     case 'rewrite_and_resign': {
       if (!lastCp) return null;
