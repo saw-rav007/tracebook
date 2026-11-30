@@ -93,7 +93,12 @@ applicant-facing message says it was AI-assisted.
   reported as `bad_checkpoint` at the first signed checkpoint >= k. Events after the latest
   checkpoint are protected by the chain alone; protection there depends on a signed head being
   taken before the attacker acts (checkpoints every 500 events, hourly, and on every export).
-  Tamper suite includes `rewrite_tail_after_export`. Stated on /integrity and in README as a limit.
+  Tamper suite: `rewrite_after_sealed_export` (export sealed the head first, then rewrite: detected)
+  and, reported separately as `undetectableWindowCases` (never counted as detected or failed), an
+  unsealed-tail rewrite followed by an export that signs the forged head: undetectable without a
+  signed head held outside the DB. Mitigation (RUNBOOK): frequent checkpoints + anchoring each
+  checkpoint outside the database (e.g. object storage with object lock). Stated on /integrity and
+  in README as a limit. (coordinator correction)
   (lead proposal, coordinator approved)
 - 2026-11-30: Lead refinements inside the approved design: DB trigger also refuses any INSERT that
   does not extend the head (seq = head+1, prev_hash = head hash); ingest verifies the HMAC before

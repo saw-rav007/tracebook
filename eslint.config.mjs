@@ -27,7 +27,7 @@ const config = [
   },
   {
     // CLI tools: reading/writing the path the operator passes is their job.
-    files: ["scripts/**", "src/lib/export/verify.mjs"],
+    files: ["scripts/**", "e2e/**", "tests/**", "src/lib/export/verify.mjs"],
     rules: { "security/detect-non-literal-fs-filename": "off" },
   },
 ];

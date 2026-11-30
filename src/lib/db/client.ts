@@ -3,7 +3,7 @@
 //                        transactions are required: the chain append takes an advisory lock,
 //                        reads the head and inserts in one transaction (neon-http cannot).
 //   tests (VITEST)    -> in-memory PGlite
-//   otherwise         -> PGlite persisted in .data/pglite (gitignored)
+//   otherwise         -> PGlite persisted in $PGLITE_DATA_DIR (default .data/pglite, gitignored)
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { Pool, neonConfig } from '@neondatabase/serverless';
@@ -29,7 +29,8 @@ function createDefault(): DbHandle {
     return { driver: 'neon', db: drizzleNeon(new Pool({ connectionString: env.DATABASE_URL }), { schema }) };
   }
   if (process.env.VITEST) return { driver: 'pglite', db: createMemoryDb().db };
-  return { driver: 'pglite', db: drizzlePglite(new PGlite(resolve('.data/pglite')), { schema }) };
+  const dir = resolve(process.env.PGLITE_DATA_DIR ?? '.data/pglite');
+  return { driver: 'pglite', db: drizzlePglite(new PGlite(dir), { schema }) };
 }
 
 const cache = globalThis as typeof globalThis & { tracebookDb?: DbHandle };
