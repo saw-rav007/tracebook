@@ -36,6 +36,11 @@ export default async function HomePage() {
     return unit ? `${metric.value} ${unit}` : String(metric.value);
   }
 
+  const invalidPostings = typeof domain?.invalidPostingsCommitted?.value === 'number'
+    && typeof domain?.invalidScenariosTested?.value === 'number'
+    ? value('invalidPostingsCommitted', 'invalidScenariosTested')
+    : undefined;
+
   return (
     <div className="space-y-10">
       <header className="space-y-5">
@@ -58,6 +63,24 @@ export default async function HomePage() {
           <Link prefetch={false} className={buttonClass} href="/export">Export evidence</Link>
         </nav>
       </header>
+      <section className={`${panelClass} space-y-4`} aria-labelledby="start-here">
+        <h2 id="start-here" className={sectionTitleClass}>Start here: try it in 60 seconds</h2>
+        <p className="max-w-3xl leading-relaxed">
+          An AI assistant reads supplier invoices and proposes payments. If something goes wrong, can anyone prove
+          what it did? Ordinary logs can be quietly edited.
+        </p>
+        <ol className="list-decimal space-y-2 pl-6">
+          <li><Link prefetch={false} className={linkClass} href="/demo">Watch the agent process an invoice</Link></li>
+          <li><Link prefetch={false} className={linkClass} href="/decisions">Open an invoice&apos;s decision trail</Link></li>
+          <li><Link prefetch={false} className={linkClass} href="/integrity">Try tampering and watch the chain break</Link></li>
+        </ol>
+        <p className="font-medium">What to notice</p>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>Each decision shows the invoice it received, what the AI proposed, what the checks found, who approved it, and what was posted.</li>
+          <li>The tamper test names the exact first altered record.</li>
+          {invalidPostings && <li>{invalidPostings} invalid invoices were posted in the test.</li>}
+        </ul>
+      </section>
       <section className={`${panelClass} space-y-4`}>
         <h2 className={sectionTitleClass}>How it works</h2>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">

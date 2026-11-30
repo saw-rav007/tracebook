@@ -162,3 +162,4 @@ scripts/                 keys, seed, tamper suite, ingest bench, proof
 ```
 
 See `RUNBOOK.md` (deploy, rollback, key rotation, alerts, known limits) and `CASE_STUDY.md`.
+For hosting setup, see [Deploy (Netlify + Neon)](RUNBOOK.md#deploy-netlify--neon).

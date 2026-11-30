@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // PGlite loads its wasm/data files from its own package dir; bundling breaks those paths.
   serverExternalPackages: ["@electric-sql/pglite"],
+  outputFileTracingIncludes: {
+    "/*": ["./drizzle/**/*", "./src/lib/export/verify.mjs", "./fixtures/invoices/inbox/**/*"],
+    "/": ["./proof/proof.json"],
+  },
   async headers() {
     return [
       {

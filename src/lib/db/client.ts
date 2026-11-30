@@ -4,6 +4,7 @@
 //                        reads the head and inserts in one transaction (neon-http cannot).
 //   tests (VITEST)    -> in-memory PGlite
 //   otherwise         -> PGlite persisted in $PGLITE_DATA_DIR (default .data/pglite, gitignored)
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
@@ -24,11 +25,13 @@ export type DbHandle =
   | { driver: 'pglite'; db: ReturnType<typeof drizzlePglite<typeof schema>> }
   | { driver: 'neon'; db: ReturnType<typeof drizzleNeon<typeof schema>> };
 
+export function createNeonDb(connectionString: string): Extract<DbHandle, { driver: 'neon' }> {
+  neonConfig.webSocketConstructor = ws;
+  return { driver: 'neon', db: drizzleNeon(new Pool({ connectionString }), { schema }) };
+}
+
 function createDefault(): DbHandle {
-  if (env.DATABASE_URL) {
-    neonConfig.webSocketConstructor = ws;
-    return { driver: 'neon', db: drizzleNeon(new Pool({ connectionString: env.DATABASE_URL }), { schema }) };
-  }
+  if (env.DATABASE_URL) return createNeonDb(env.DATABASE_URL);
   if (process.env.VITEST) return { driver: 'pglite', db: createMemoryDb().db };
   const dir = resolve(process.env.PGLITE_DATA_DIR ?? '.data/pglite');
   // PGlite creates the dir itself, not its parents. The path comes from server config, not users.
@@ -38,9 +41,14 @@ function createDefault(): DbHandle {
 }
 
 const cache = globalThis as typeof globalThis & { tracebookDb?: DbHandle };
+const scopedDb = new AsyncLocalStorage<DbHandle>();
+
+export function withDbHandle<T>(handle: DbHandle, work: () => Promise<T>): Promise<T> {
+  return scopedDb.run(handle, work);
+}
 
 export function getDbHandle(): DbHandle {
-  return (cache.tracebookDb ??= createDefault());
+  return scopedDb.getStore() ?? (cache.tracebookDb ??= createDefault());
 }
 
 export function getDb() {

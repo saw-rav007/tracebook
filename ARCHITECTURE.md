@@ -9,7 +9,8 @@ packages/sdk/              TS SDK (no deps beyond fetch + node:crypto/webcrypto)
 src/lib/canonical.ts       RFC 8785 (JCS) canonical JSON                                   [lead]
 src/lib/chain/             append, verify, checkpoint sign/verify (Ed25519 via webcrypto)  [lead]
 src/lib/ingest/            HMAC auth, zod schema, redaction, idempotency, batching
-src/lib/db/                schema, migrations, append-only triggers, driver switch, seed
+src/lib/db/                schema, migrations, append-only triggers, driver switch
+src/lib/demo/              synthetic invoice seed and guarded demo reset
 src/lib/export/            evidence pack builder (zip via fflate) + verify.mjs template   [lead for verify]
 src/lib/llm/               LlmProvider + mock provider for the invoice-intake demo
 src/lib/invoice/           fixtures, proposal schema, deterministic checks, review, AP posting  [lead: checks + posting]
@@ -140,3 +141,9 @@ signatures with node:crypto). [lead] owns `verify.mjs` and the manifest format.
   approval stores the specific flag codes it acknowledges; a flag that appears only when
   `postInvoice` re-runs the checks is refused as `flags_not_acknowledged` (test: a same-amount
   invoice posted between approval and posting).
+- 2026-12-01: **Launch target is Netlify Node functions with Neon Postgres.** The Netlify Next.js
+  runtime serves the app and Next.js manages its security headers and CSP. At 03:00 UTC a
+  scheduled dispatcher sends an authenticated request to a background function that rebuilds
+  and reseeds the dedicated synthetic database. The reset requires explicit demo mode and
+  refuses databases with any foreign tenant. The public demo can use one owner role. Production
+  uses a separate runtime role and migration owner. **UNTESTED on real Netlify/Neon.**

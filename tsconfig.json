@@ -32,6 +32,7 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
+    "netlify/**/*.mts",
     ".next/types/**/*.ts"
   ],
   "exclude": [

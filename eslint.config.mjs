@@ -8,6 +8,7 @@ const config = [
   {
     ignores: [
       ".next/**",
+      "next-env.d.ts",
       "node_modules/**",
       "coverage/**",
       "packages/sdk/dist/**",

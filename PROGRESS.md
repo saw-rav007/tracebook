@@ -50,3 +50,12 @@
   (mock extractor only). One earlier proof run had the ingest bench exit 1 with the message lost;
   the standalone rerun and the final proof passed with 0 rate-limit retries (cause unknown).
 - HANDOFF.md lives outside demos/tracebook, so this file is the TraceBook hand-over.
+
+## 2026-12-01 launch prep
+
+- Added Netlify deployment configuration, a nightly background reset for the synthetic demo, and
+  a manual Neon seed option. Updated the deployment runbook and architecture decision log.
+- Added a homepage walkthrough with links to invoice intake, the decision trail, and the tamper
+  test. Added local reset and token tests and a Playwright walkthrough test.
+- The five reset and token tests, lint, and typecheck passed.
+- **UNTESTED on real Netlify/Neon.** Playwright and proof runs were outside this launch-prep check.
