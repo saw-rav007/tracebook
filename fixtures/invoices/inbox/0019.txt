@@ -1,0 +1,18 @@
+From: billing@bracken.example
+Subject: Accounts payable invoice attachment 0019.txt
+Date: 2026-11-30T09:19:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Bracken Label Works (fictional)
+Document: NB-0019
+Dated: 2026-11-01
+Denomination: EUR
+
+Items:
+- Packing sleeves: 4 × EUR 11.13 = EUR 44.52
+- Dispatch supplies: 1 × EUR 6,400.73 = EUR 6,400.73
+
+Net amount: EUR 6,445.25
+Sales tax: EUR 1,224.60
+Grand total: EUR 7,669.85
+Purchase order: PO-103

@@ -1,0 +1,18 @@
+From: billing@gorse.example
+Subject: Accounts payable invoice attachment 0059.txt
+Date: 2026-11-30T09:59:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Gorse Storage Co (fictional)
+Document: NB-0059
+Dated: 2026-11-14
+Denomination: GBP
+
+Items:
+- Packing sleeves: 2 × GBP 11.66 = GBP 23.32
+- Dispatch supplies: 1 × GBP 2,309.64 = GBP 2,309.64
+
+Net amount: GBP 2,332.96
+Sales tax: GBP 466.59
+Grand total: GBP 2,799.55
+Purchase order: None

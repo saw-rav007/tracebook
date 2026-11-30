@@ -1,0 +1,18 @@
+From: billing@gorse.example
+Subject: Accounts payable invoice attachment 0037.txt
+Date: 2026-11-30T09:37:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Gorse Storage Co (fictional)
+Invoice number: NB-0037
+Invoice date: 2026-11-23
+Currency: GBP
+
+Items:
+| Packing sleeves | 5 | £13.90 | £69.50 |
+| Dispatch supplies | 1 | £2,212.99 | £2,212.99 |
+
+Subtotal: £2,283.32
+Tax: £456.66
+Total: £2,739.98
+PO reference: PO-118

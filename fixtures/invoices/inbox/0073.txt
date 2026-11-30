@@ -1,0 +1,18 @@
+From: billing@cairn.example
+Subject: Accounts payable invoice attachment 0073.txt
+Date: 2026-11-30T09:13:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Cairn Carton Co (fictional)
+Invoice number: NB-0073
+Invoice date: 2026-11-07
+Currency: USD
+
+Items:
+| Packing sleeves | 4 | $17.90 | $71.60 |
+| Dispatch supplies | 1 | $810.05 | $810.05 |
+
+Subtotal: $881.65
+Tax: $70.53
+Total: $952.18
+PO reference: PO-106

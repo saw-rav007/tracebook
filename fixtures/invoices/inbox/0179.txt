@@ -1,0 +1,18 @@
+From: billing@osier.example
+Subject: Accounts payable invoice attachment 0179.txt
+Date: 2026-11-30T09:59:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Osier Depot Goods (fictional)
+Document: NB-0179
+Dated: 2026-11-03
+Denomination: USD
+
+Items:
+- Packing sleeves: 3 × USD 13.59 = USD 40.77
+- Dispatch supplies: 1 × USD 2,838.23 = USD 2,838.23
+
+Net amount: USD 2,879.00
+Sales tax: USD 230.32
+Grand total: USD 3,109.32
+Purchase order: PO-142

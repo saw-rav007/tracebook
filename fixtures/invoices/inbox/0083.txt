@@ -1,0 +1,18 @@
+From: billing@fern.example
+Subject: Accounts payable invoice attachment 0083.txt
+Date: 2026-11-30T09:23:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Fern Binder Works (fictional)
+Document: NB-0083
+Dated: 2026-11-08
+Denomination: USD
+
+Items:
+- Packing sleeves: 2 × USD 15.70 = USD 31.40
+- Dispatch supplies: 1 × USD 887.54 = USD 887.54
+
+Net amount: USD 918.94
+Sales tax: USD 73.52
+Grand total: USD 992.46
+Purchase order: PO-115

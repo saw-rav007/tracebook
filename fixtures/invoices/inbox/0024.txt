@@ -1,0 +1,20 @@
+From: billing@bracken.example
+Subject: Accounts payable invoice attachment 0024.txt
+Date: 2026-11-30T09:24:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Bracken Label Works (fictional)
+Invoice number: NB-0024
+Invoice date: 2026-11-14
+Currency: EUR
+
+Items:
+Packing sleeves
+  4 @ €17.13 -> €68.52
+Dispatch supplies
+  1 @ €2,156.23 -> €2,156.23
+
+Subtotal: €2,224.75
+Tax: €422.70
+Total: €2,647.45
+PO reference: PO-106

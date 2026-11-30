@@ -1,0 +1,20 @@
+From: billing@juniper.example
+Subject: Accounts payable invoice attachment 0140.txt
+Date: 2026-11-30T09:20:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Juniper Workshop Goods (fictional)
+Invoice number: NB-0140
+Invoice date: 2026-11-07
+Currency: GBP
+
+Items:
+Packing sleeves
+  2 @ £12.18 -> £24.36
+Dispatch supplies
+  1 @ £1,332.25 -> £1,332.25
+
+Subtotal: £1,356.61
+Tax: £271.32
+Total: £1,627.93
+PO reference: PO-127

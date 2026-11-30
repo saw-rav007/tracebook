@@ -1,0 +1,18 @@
+From: billing@kestrel.example
+Subject: Accounts payable invoice attachment 0143.txt
+Date: 2026-11-30T09:23:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Kestrel Fastener Co (fictional)
+Document: NB-0143
+Dated: 2026-11-13
+Denomination: EUR
+
+Items:
+- Packing sleeves: 3 × EUR 13.47 = EUR 40.41
+- Dispatch supplies: 1 × EUR 1,356.37 = EUR 1,356.37
+
+Net amount: EUR 1,396.78
+Sales tax: EUR 265.39
+Grand total: EUR 1,662.17
+Purchase order: PO-130

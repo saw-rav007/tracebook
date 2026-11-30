@@ -1,0 +1,18 @@
+From: billing@juniper.example
+Subject: Accounts payable invoice attachment 0010.txt
+Date: 2026-11-30T09:10:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Juniper Workshop Goods (fictional)
+Invoice #: NB-0010
+Issued: 05/11/2026
+Billing currency: GBP
+
+Items:
+Packing sleeves; Qty: 2; Unit: 11.72; Amount: 23.44
+Dispatch supplies; Qty: 1; Unit: 318.34; Amount: 318.34
+
+Net: 341.78
+VAT: 68.36
+Amount due: 410.14
+Order: PO-127

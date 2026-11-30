@@ -1,0 +1,18 @@
+From: billing@alder.example
+Subject: Accounts payable invoice attachment 0153.txt
+Date: 2026-11-30T09:33:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Alder Office Co (fictional)
+Invoice number: NB-0153
+Invoice date: 2026-11-16
+Currency: GBP
+
+Items:
+| Packing sleeves | 3 | £12.94 | £38.82 |
+| Dispatch supplies | 1 | £1,434.12 | £1,434.12 |
+
+Subtotal: £1,472.94
+Tax: £294.59
+Total: £1,767.53
+PO reference: PO-102

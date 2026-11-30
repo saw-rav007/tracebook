@@ -1,0 +1,18 @@
+From: billing@juniper.example
+Subject: Accounts payable invoice attachment 0183.txt
+Date: 2026-11-30T09:03:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Juniper Workshop Goods (fictional)
+Document: NB-0183
+Dated: 2026-11-04
+Denomination: GBP
+
+Items:
+- Packing sleeves: 5 × GBP 13.42 = GBP 67.10
+- Dispatch supplies: 1 × GBP 1,668.23 = GBP 1,668.23
+
+Net amount: GBP 1,735.33
+Sales tax: GBP 347.07
+Grand total: GBP 2,082.40
+Purchase order: PO-129

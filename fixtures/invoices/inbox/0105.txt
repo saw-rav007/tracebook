@@ -1,0 +1,18 @@
+From: billing@fern.example
+Subject: Accounts payable invoice attachment 0105.txt
+Date: 2026-11-30T09:45:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Fern Binder Works (fictional)
+Invoice number: NB-0105
+Invoice date: 2026-11-22
+Currency: USD
+
+Items:
+| Packing sleeves | 4 | $12.48 | $49.92 |
+| Dispatch supplies | 1 | $1,059.16 | $1,059.16 |
+
+Subtotal: $1,109.08
+Tax: $88.73
+Total: $1,197.81
+PO reference: PO-117

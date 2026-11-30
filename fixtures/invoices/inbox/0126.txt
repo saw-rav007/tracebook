@@ -1,0 +1,18 @@
+From: billing@fern.example
+Subject: Accounts payable invoice attachment 0126.txt
+Date: 2026-11-30T09:06:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Fern Binder Works (fictional)
+Invoice #: NB-0126
+Issued: 19/11/2026
+Billing currency: USD
+
+Items:
+Packing sleeves; Qty: 3; Unit: 11.00; Amount: 33.00
+Dispatch supplies; Qty: 1; Unit: 1222.88; Amount: 1222.88
+
+Net: 1255.88
+VAT: 100.47
+Amount due: 1356.35
+Order: PO-117

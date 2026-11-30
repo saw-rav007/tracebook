@@ -1,0 +1,18 @@
+From: billing@bracken.example
+Subject: Accounts payable invoice attachment 0009.txt
+Date: 2026-11-30T09:09:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Bracken Label Works (fictional)
+Invoice number: NB-0009
+Invoice date: 2026-11-11
+Currency: EUR
+
+Items:
+| Packing sleeves | 5 | €17.75 | €88.75 |
+| Dispatch supplies | 1 | €2,089.66 | €2,089.66 |
+
+Subtotal: €2,178.41
+Tax: €414.07
+Total: €2,592.48
+PO reference: PO-103

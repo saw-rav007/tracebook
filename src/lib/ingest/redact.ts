@@ -15,9 +15,10 @@ const tenantRulesSchema = z.array(z.strictObject({
 // Each repeated branch starts with a distinct character class, and digits stop at a separator.
 // eslint-disable-next-line security/detect-unsafe-regex
 const phone = /(?<![\w+@-])\+?(?:\(\d+\)|\d+)(?:[ .-]+(?:\(\d+\)|\d+)|\(\d+\)|(?<=\))\d+)*(?![\w@-])/g;
-// Both alternatives have fixed widths.
+// Identifiers are never redacted: ISO dates, UUIDs (also prefixed, e.g. apr_<uuid>) and hex digests
+// of 32+ chars. Without this, a UUID's last segment like 'fa39c0b1d2e4' matched the IBAN rule. Every alternative has a fixed or single-class repeat.
 // eslint-disable-next-line security/detect-unsafe-regex
-const dateOrUuid = /(\b(?:\d{4}-\d{2}-\d{2}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\b)/i;
+const dateOrUuid = /((?<![0-9a-z])\d{4}-\d{2}-\d{2}(?![0-9a-z])|(?<![0-9a-f])(?:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9a-f]{32,})(?![0-9a-f]))/i;
 
 export const defaultRules: readonly RedactionRule[] = [
   // Start each scan at the beginning of a local-part run.
@@ -65,9 +66,7 @@ export function redactPayload(value: JsonValue, rules: readonly RedactionRule[] 
         counts.set(rule.name, (counts.get(rule.name) ?? 0) + 1);
         return `[REDACTED:${rule.name}]`;
       };
-      value = rule.pattern === phone
-        ? value.split(dateOrUuid).map((part, index) => index % 2 === 0 ? part.replace(phone, replace) : part).join('')
-        : value.replace(rule.pattern, replace);
+      value = value.split(dateOrUuid).map((part, index) => index % 2 === 0 ? part.replace(rule.pattern, replace) : part).join('');
     }
     return value;
   }

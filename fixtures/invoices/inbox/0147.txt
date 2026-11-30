@@ -1,0 +1,18 @@
+From: billing@nettle.example
+Subject: Accounts payable invoice attachment 0147.txt
+Date: 2026-11-30T09:27:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Nettle Crate Supply (fictional)
+Document: NB-0147
+Dated: 2026-11-20
+Denomination: EUR
+
+Items:
+- Packing sleeves: 5 × EUR 16.37 = EUR 81.85
+- Dispatch supplies: 1 × EUR 2,697.07 = EUR 2,697.07
+
+Net amount: EUR 2,778.92
+Sales tax: EUR 527.99
+Grand total: EUR 3,306.91
+Purchase order: PO-139

@@ -1,0 +1,18 @@
+From: billing@unknown.example
+Subject: Accounts payable invoice attachment 0079.txt
+Date: 2026-11-30T09:19:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Pipit Parcel Goods (fictional)
+Document: NB-0079
+Dated: 2026-11-08
+Denomination: GBP
+
+Items:
+- Packing sleeves: 4 × GBP 13.53 = GBP 54.12
+- Dispatch supplies: 1 × GBP 2,398.16 = GBP 2,398.16
+
+Net amount: GBP 2,452.28
+Sales tax: GBP 490.46
+Grand total: GBP 2,942.74
+Purchase order: PO-100

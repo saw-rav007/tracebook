@@ -1,0 +1,18 @@
+From: billing@ivy.example
+Subject: Accounts payable invoice attachment 0157.txt
+Date: 2026-11-30T09:37:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Ivy Cable Works (fictional)
+Invoice number: NB-0157
+Invoice date: 2026-11-21
+Currency: USD
+
+Items:
+| Packing sleeves | 5 | $16.67 | $83.35 |
+| Dispatch supplies | 1 | $2,741.31 | $2,741.31 |
+
+Subtotal: $2,824.66
+Tax: $225.97
+Total: $3,050.63
+PO reference: None

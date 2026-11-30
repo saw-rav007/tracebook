@@ -1,0 +1,20 @@
+From: billing@unknown.example
+Subject: Accounts payable invoice attachment 0144.txt
+Date: 2026-11-30T09:24:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Pipit Parcel Goods (fictional)
+Invoice number: NB-0144
+Invoice date: 2026-11-22
+Currency: GBP
+
+Items:
+Packing sleeves
+  3 @ £11.72 -> £35.16
+Dispatch supplies
+  1 @ £2,683.94 -> £2,683.94
+
+Subtotal: £2,719.10
+Tax: £543.82
+Total: £3,262.92
+PO reference: PO-100

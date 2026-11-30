@@ -15,6 +15,7 @@
     "e2e": "node ../_tools/heavy-lock.mjs -- playwright test",
     "seed": "tsx scripts/seed.ts",
     "keys": "node scripts/keys.mjs",
+    "scorecard": "tsx scripts/scorecard.mjs",
     "proof": "node ../_tools/heavy-lock.mjs -- node scripts/proof.mjs",
     "format": "prettier --write ."
   },

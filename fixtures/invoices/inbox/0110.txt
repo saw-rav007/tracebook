@@ -1,0 +1,18 @@
+From: billing@alder.example
+Subject: Accounts payable invoice attachment 0110.txt
+Date: 2026-11-30T09:50:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Alder Office Co (fictional)
+Invoice #: NB-0110
+Issued: 24/11/2026
+Billing currency: GBP
+
+Items:
+Packing sleeves; Qty: 5; Unit: 17.19; Amount: 85.95
+Dispatch supplies; Qty: 1; Unit: 1098.97; Amount: 1098.97
+
+Net: 1184.92
+VAT: 236.98
+Amount due: 1421.90
+Order: PO-100

@@ -1,0 +1,18 @@
+From: billing@ivy.example
+Subject: Accounts payable invoice attachment 0050.txt
+Date: 2026-11-30T09:50:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Ivy Cable Works (fictional)
+Invoice #: NB-0050
+Issued: 12/11/2026
+Billing currency: USD
+
+Items:
+Packing sleeves; Qty: 3; Unit: 12.32; Amount: 36.96
+Dispatch supplies; Qty: 1; Unit: 630.72; Amount: 630.72
+
+Net: 667.68
+VAT: 53.41
+Amount due: 721.09
+Order: PO-124

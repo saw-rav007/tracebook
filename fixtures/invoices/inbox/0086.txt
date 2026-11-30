@@ -1,0 +1,18 @@
+From: billing@gorse.example
+Subject: Accounts payable invoice attachment 0086.txt
+Date: 2026-11-30T09:26:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Gorse Storage Co (fictional)
+Invoice #: NB-0086
+Issued: 05/11/2026
+Billing currency: GBP
+
+Items:
+Packing sleeves; Qty: 5; Unit: 13.78; Amount: 68.90
+Dispatch supplies; Qty: 1; Unit: 911.41; Amount: 911.41
+
+Net: 980.31
+VAT: 196.06
+Amount due: 1176.37
+Order: PO-118

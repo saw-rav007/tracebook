@@ -1,0 +1,18 @@
+From: billing@alder.example
+Subject: Accounts payable invoice attachment 0023.txt
+Date: 2026-11-30T09:23:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Alder Office Co (fictional)
+Document: NB-0023
+Dated: 2026-11-07
+Denomination: GBP
+
+Items:
+- Packing sleeves: 4 × GBP 17.03 = GBP 68.12
+- Dispatch supplies: 1 × GBP 419.40 = GBP 419.40
+
+Net amount: GBP 487.52
+Sales tax: GBP 97.50
+Grand total: GBP 585.02
+Purchase order: PO-100

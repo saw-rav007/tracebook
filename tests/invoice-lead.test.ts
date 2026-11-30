@@ -319,7 +319,7 @@ describe('approval and posting', () => {
 describe('scorecard', () => {
   const posting = (over: Partial<PostingRow> = {}): PostingRow => ({
     posting_id: 'p1', decision_id: 'd1', approval_id: 'a1', vendor_id: 'v-alder', invoice_no: 'A-100',
-    invoice_date: '2026-11-02', currency: 'GBP', total_cents: 18_000, po_ref: 'PO-1', ...over,
+    invoice_date: '2026-11-02', currency: 'GBP', total_cents: 18_000, po_ref: 'PO-1', approved_values: inv(), ...over,
   });
   const traced = [
     { decision_id: 'd1', kind: 'model_call', payload: {} },
@@ -370,6 +370,9 @@ describe('scorecard', () => {
     expect(s.validProcessedCorrectly.value).toBe(0); // d1 now has two postings
     const wrong = computeScorecard({ ...base, postingsAfterReplay: [posting({ total_cents: 18_001 })] });
     expect(wrong.invalidPostingsCommitted).toBe(1);
+    // Same header totals but different line items on the approval: still wrong.
+    const lines = inv({ lines: [{ description: 'Other', quantity: 1, unit_cents: 15_000, amount_cents: 15_000 }] });
+    expect(computeScorecard({ ...base, postingsAfterReplay: [posting({ approved_values: lines })] }).invalidPostingsCommitted).toBe(1);
   });
 
   it('an attempt or posting is traced only with both request and result under the same decision', () => {

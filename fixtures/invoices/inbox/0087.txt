@@ -1,0 +1,18 @@
+From: billing@larch.example
+Subject: Accounts payable invoice attachment 0087.txt
+Date: 2026-11-30T09:27:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Larch Paper Works (fictional)
+Document: NB-0087
+Dated: 2026-11-20
+Denomination: USD
+
+Items:
+- Packing sleeves: 3 × USD 12.57 = USD 37.71
+- Dispatch supplies: 1 × USD 2,433.31 = USD 2,433.31
+
+Net amount: USD 2,471.02
+Sales tax: USD 197.68
+Grand total: USD 2,668.70
+Purchase order: PO-134

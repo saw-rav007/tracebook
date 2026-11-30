@@ -1,0 +1,18 @@
+From: billing@moss.example
+Subject: Accounts payable invoice attachment 0150.txt
+Date: 2026-11-30T09:30:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Moss Office Goods (fictional)
+Invoice #: NB-0150
+Issued: 12/11/2026
+Billing currency: GBP
+
+Items:
+Packing sleeves; Qty: 5; Unit: 14.53; Amount: 72.65
+Dispatch supplies; Qty: 1; Unit: 1410.88; Amount: 1410.88
+
+Net: 1483.53
+VAT: 296.71
+Amount due: 1780.24
+Order: PO-136

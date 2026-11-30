@@ -1,0 +1,18 @@
+From: billing@kestrel.example
+Subject: Accounts payable invoice attachment 0186.txt
+Date: 2026-11-30T09:06:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Kestrel Fastener Co (fictional)
+Invoice #: NB-0186
+Issued: 26/11/2026
+Billing currency: EUR
+
+Items:
+Packing sleeves; Qty: 5; Unit: 11.43; Amount: 57.15
+Dispatch supplies; Qty: 1; Unit: 1690.83; Amount: 1690.83
+
+Net: 1747.98
+VAT: 332.12
+Amount due: 2080.10
+Order: PO-130

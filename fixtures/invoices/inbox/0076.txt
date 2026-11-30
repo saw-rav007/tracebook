@@ -1,0 +1,20 @@
+From: billing@dovetail.example
+Subject: Accounts payable invoice attachment 0076.txt
+Date: 2026-11-30T09:16:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Dovetail Bench Supply (fictional)
+Invoice number: NB-0076
+Invoice date: 2026-11-19
+Currency: GBP
+
+Items:
+Packing sleeves
+  3 @ £17.67 -> £53.01
+Dispatch supplies
+  1 @ £833.16 -> £833.16
+
+Subtotal: £886.17
+Tax: £177.23
+Total: £1,063.40
+PO reference: PO-109

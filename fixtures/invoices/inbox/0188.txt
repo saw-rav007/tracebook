@@ -1,0 +1,20 @@
+From: billing@elm.example
+Subject: Accounts payable invoice attachment 0188.txt
+Date: 2026-11-30T09:08:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Elm Dispatch Goods (fictional)
+Invoice number: NB-0188
+Invoice date: 2026-11-01
+Currency: EUR
+
+Items:
+Packing sleeves
+  5 @ €13.73 -> €68.65
+Dispatch supplies
+  1 @ €1,706.47 -> €1,706.47
+
+Subtotal: €1,775.12
+Tax: €337.27
+Total: €2,112.39
+PO reference: PO-112

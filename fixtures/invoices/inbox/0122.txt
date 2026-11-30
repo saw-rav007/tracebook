@@ -1,0 +1,18 @@
+From: billing@dovetail.example
+Subject: Accounts payable invoice attachment 0122.txt
+Date: 2026-11-30T09:02:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Dovetail Bench Supply (fictional)
+Invoice #: NB-0122
+Issued: 14/11/2026
+Billing currency: GBP
+
+Items:
+Packing sleeves; Qty: 4; Unit: 11.73; Amount: 46.92
+Dispatch supplies; Qty: 1; Unit: 2587.56; Amount: 2587.56
+
+Net: 2634.48
+VAT: 526.90
+Amount due: 3161.38
+Order: PO-112

@@ -1,0 +1,18 @@
+From: billing@bracken.example
+Subject: Accounts payable invoice attachment 0002.txt
+Date: 2026-11-30T09:02:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Bracken Label Works (fictional)
+Invoice #: NB-0002
+Issued: 24/11/2026
+Billing currency: EUR
+
+Items:
+Packing sleeves; Qty: 4; Unit: 16.77; Amount: 67.65
+Dispatch supplies; Qty: 1; Unit: 2059.53; Amount: 2059.53
+
+Net: 2126.61
+VAT: 404.06
+Amount due: 2530.67
+Order: PO-103

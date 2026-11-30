@@ -12,6 +12,8 @@ export const dynamic = "force-dynamic";
 
 const navigation = [
   { href: "/demo", label: "Demo" },
+  { href: '/review', label: 'Review' },
+  { href: '/scorecard', label: 'Scorecard' },
   { href: "/decisions", label: "Decisions" },
   { href: "/integrity", label: "Integrity" },
   { href: "/export", label: "Export" },

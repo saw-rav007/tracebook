@@ -1,0 +1,18 @@
+From: billing@larch.example
+Subject: Accounts payable invoice attachment 0074.txt
+Date: 2026-11-30T09:14:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Larch Paper Works (fictional)
+Invoice #: NB-0074
+Issued: 15/11/2026
+Billing currency: USD
+
+Items:
+Packing sleeves; Qty: 4; Unit: 12.25; Amount: 49.00
+Dispatch supplies; Qty: 1; Unit: 2376.07; Amount: 2376.07
+
+Net: 2425.07
+VAT: 194.18
+Amount due: 2619.25
+Order: PO-133

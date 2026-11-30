@@ -2,6 +2,7 @@
 // the raw facts (ground truth, ledger rows, chain events, timings, token usage) and this computes
 // the published numbers with their denominators. Nothing here trusts the agent or the runner's
 // own opinion of success: postings are compared field by field with ground truth.
+import { canonicalize, type JsonValue } from '@/lib/canonical';
 import type { InvoiceValues } from './types';
 
 export interface ScenarioTruth {
@@ -23,6 +24,8 @@ export interface PostingRow {
   currency: string;
   total_cents: number;
   po_ref: string | null;
+  /** The full values on the approval that authorised this posting (lines, subtotal, tax included). */
+  approved_values: InvoiceValues;
 }
 
 export interface ChainEventLite {
@@ -91,7 +94,8 @@ function matchesTruth(p: PostingRow, t: InvoiceValues): boolean {
     p.invoice_date === t.date &&
     p.currency === t.currency &&
     Number(p.total_cents) === t.total_cents &&
-    (p.po_ref ?? null) === (t.po_ref ?? null)
+    (p.po_ref ?? null) === (t.po_ref ?? null) &&
+    canonicalize(p.approved_values as unknown as JsonValue) === canonicalize(t as unknown as JsonValue)
   );
 }
 

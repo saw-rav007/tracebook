@@ -1,0 +1,18 @@
+From: billing@unknown.example
+Subject: Accounts payable invoice attachment 0014.txt
+Date: 2026-11-30T09:14:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Pipit Parcel Goods (fictional)
+Invoice #: NB-0014
+Issued: 23/11/2026
+Billing currency: GBP
+
+Items:
+Packing sleeves; Qty: 4; Unit: 12.21; Amount: 48.84
+Dispatch supplies; Qty: 1; Unit: 2112.02; Amount: 2112.02
+
+Net: 2160.86
+VAT: 432.17
+Amount due: 2593.03
+Order: PO-100

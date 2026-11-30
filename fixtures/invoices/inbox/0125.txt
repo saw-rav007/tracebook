@@ -1,0 +1,18 @@
+From: billing@larch.example
+Subject: Accounts payable invoice attachment 0125.txt
+Date: 2026-11-30T09:05:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Larch Paper Works (fictional)
+Invoice number: NB-0125
+Invoice date: 2026-11-25
+Currency: USD
+
+Items:
+| Packing sleeves | 4 | $12.93 | $51.72 |
+| Dispatch supplies | 1 | $1,215.61 | $1,215.61 |
+
+Subtotal: $1,267.33
+Tax: $101.39
+Total: $1,368.72
+PO reference: PO-133

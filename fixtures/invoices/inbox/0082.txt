@@ -1,0 +1,18 @@
+From: billing@nettle.example
+Subject: Accounts payable invoice attachment 0082.txt
+Date: 2026-11-30T09:22:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Nettle Crate Supply (fictional)
+Invoice #: NB-0082
+Issued: 09/11/2026
+Billing currency: EUR
+
+Items:
+Packing sleeves; Qty: 4; Unit: 12.76; Amount: 51.04
+Dispatch supplies; Qty: 1; Unit: 2411.58; Amount: 2411.58
+
+Net: 2462.62
+VAT: 467.90
+Amount due: 2930.52
+Order: PO-139

@@ -1,0 +1,18 @@
+From: billing@cairn.example
+Subject: Accounts payable invoice attachment 0138.txt
+Date: 2026-11-30T09:18:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Cairn Carton Co (fictional)
+Invoice #: NB-0138
+Issued: 20/11/2026
+Billing currency: USD
+
+Items:
+Packing sleeves; Qty: 3; Unit: 15.13; Amount: 45.39
+Dispatch supplies; Qty: 1; Unit: 1317.26; Amount: 1317.26
+
+Net: 1362.65
+VAT: 109.01
+Amount due: 1471.66
+Order: PO-108

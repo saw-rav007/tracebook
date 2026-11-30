@@ -1,0 +1,421 @@
+{
+  "vendors": [
+    {
+      "id": "v-alder",
+      "name": "Alder Office Co (fictional)",
+      "currency": "GBP",
+      "tax_rates_bps": [
+        2000,
+        500,
+        0
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-bracken",
+      "name": "Bracken Label Works (fictional)",
+      "currency": "EUR",
+      "tax_rates_bps": [
+        1900,
+        700
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-cairn",
+      "name": "Cairn Carton Co (fictional)",
+      "currency": "USD",
+      "tax_rates_bps": [
+        0,
+        800,
+        875
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-dovetail",
+      "name": "Dovetail Bench Supply (fictional)",
+      "currency": "GBP",
+      "tax_rates_bps": [
+        2000,
+        500,
+        0
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-elm",
+      "name": "Elm Dispatch Goods (fictional)",
+      "currency": "EUR",
+      "tax_rates_bps": [
+        1900,
+        700
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-fern",
+      "name": "Fern Binder Works (fictional)",
+      "currency": "USD",
+      "tax_rates_bps": [
+        0,
+        800,
+        875
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-gorse",
+      "name": "Gorse Storage Co (fictional)",
+      "currency": "GBP",
+      "tax_rates_bps": [
+        2000,
+        500,
+        0
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-heath",
+      "name": "Heath Packing Supply (fictional)",
+      "currency": "EUR",
+      "tax_rates_bps": [
+        1900,
+        700
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-ivy",
+      "name": "Ivy Cable Works (fictional)",
+      "currency": "USD",
+      "tax_rates_bps": [
+        0,
+        800,
+        875
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-juniper",
+      "name": "Juniper Workshop Goods (fictional)",
+      "currency": "GBP",
+      "tax_rates_bps": [
+        2000,
+        500,
+        0
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-kestrel",
+      "name": "Kestrel Fastener Co (fictional)",
+      "currency": "EUR",
+      "tax_rates_bps": [
+        1900,
+        700
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-larch",
+      "name": "Larch Paper Works (fictional)",
+      "currency": "USD",
+      "tax_rates_bps": [
+        0,
+        800,
+        875
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-moss",
+      "name": "Moss Office Goods (fictional)",
+      "currency": "GBP",
+      "tax_rates_bps": [
+        2000,
+        500,
+        0
+      ],
+      "limit_cents": 600000,
+      "allowlisted": true
+    },
+    {
+      "id": "v-nettle",
+      "name": "Nettle Crate Supply (fictional)",
+      "currency": "EUR",
+      "tax_rates_bps": [
+        1900,
+        700
+      ],
+      "limit_cents": 600000,
+      "allowlisted": false
+    },
+    {
+      "id": "v-osier",
+      "name": "Osier Depot Goods (fictional)",
+      "currency": "USD",
+      "tax_rates_bps": [
+        0,
+        800,
+        875
+      ],
+      "limit_cents": 600000,
+      "allowlisted": false
+    }
+  ],
+  "purchase_orders": [
+    {
+      "id": "PO-100",
+      "vendor_id": "v-alder",
+      "currency": "GBP",
+      "amount_cents": 4005286
+    },
+    {
+      "id": "PO-101",
+      "vendor_id": "v-alder",
+      "currency": "GBP",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-102",
+      "vendor_id": "v-alder",
+      "currency": "GBP",
+      "amount_cents": 4036312
+    },
+    {
+      "id": "PO-103",
+      "vendor_id": "v-bracken",
+      "currency": "EUR",
+      "amount_cents": 4045125
+    },
+    {
+      "id": "PO-104",
+      "vendor_id": "v-bracken",
+      "currency": "EUR",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-105",
+      "vendor_id": "v-bracken",
+      "currency": "EUR",
+      "amount_cents": 4035023
+    },
+    {
+      "id": "PO-106",
+      "vendor_id": "v-cairn",
+      "currency": "USD",
+      "amount_cents": 4096202
+    },
+    {
+      "id": "PO-107",
+      "vendor_id": "v-cairn",
+      "currency": "USD",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-108",
+      "vendor_id": "v-cairn",
+      "currency": "USD",
+      "amount_cents": 4088289
+    },
+    {
+      "id": "PO-109",
+      "vendor_id": "v-dovetail",
+      "currency": "GBP",
+      "amount_cents": 4081839
+    },
+    {
+      "id": "PO-110",
+      "vendor_id": "v-dovetail",
+      "currency": "GBP",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-111",
+      "vendor_id": "v-dovetail",
+      "currency": "GBP",
+      "amount_cents": 4086671
+    },
+    {
+      "id": "PO-112",
+      "vendor_id": "v-elm",
+      "currency": "EUR",
+      "amount_cents": 4007627
+    },
+    {
+      "id": "PO-113",
+      "vendor_id": "v-elm",
+      "currency": "EUR",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-114",
+      "vendor_id": "v-elm",
+      "currency": "EUR",
+      "amount_cents": 4028866
+    },
+    {
+      "id": "PO-115",
+      "vendor_id": "v-fern",
+      "currency": "USD",
+      "amount_cents": 4028056
+    },
+    {
+      "id": "PO-116",
+      "vendor_id": "v-fern",
+      "currency": "USD",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-117",
+      "vendor_id": "v-fern",
+      "currency": "USD",
+      "amount_cents": 4049991
+    },
+    {
+      "id": "PO-118",
+      "vendor_id": "v-gorse",
+      "currency": "GBP",
+      "amount_cents": 4018476
+    },
+    {
+      "id": "PO-119",
+      "vendor_id": "v-gorse",
+      "currency": "GBP",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-120",
+      "vendor_id": "v-gorse",
+      "currency": "GBP",
+      "amount_cents": 4033070
+    },
+    {
+      "id": "PO-121",
+      "vendor_id": "v-heath",
+      "currency": "EUR",
+      "amount_cents": 4074448
+    },
+    {
+      "id": "PO-122",
+      "vendor_id": "v-heath",
+      "currency": "EUR",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-123",
+      "vendor_id": "v-heath",
+      "currency": "EUR",
+      "amount_cents": 4095099
+    },
+    {
+      "id": "PO-124",
+      "vendor_id": "v-ivy",
+      "currency": "USD",
+      "amount_cents": 4033450
+    },
+    {
+      "id": "PO-125",
+      "vendor_id": "v-ivy",
+      "currency": "USD",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-126",
+      "vendor_id": "v-ivy",
+      "currency": "USD",
+      "amount_cents": 4088761
+    },
+    {
+      "id": "PO-127",
+      "vendor_id": "v-juniper",
+      "currency": "GBP",
+      "amount_cents": 4060518
+    },
+    {
+      "id": "PO-128",
+      "vendor_id": "v-juniper",
+      "currency": "GBP",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-129",
+      "vendor_id": "v-juniper",
+      "currency": "GBP",
+      "amount_cents": 4097566
+    },
+    {
+      "id": "PO-130",
+      "vendor_id": "v-kestrel",
+      "currency": "EUR",
+      "amount_cents": 4032966
+    },
+    {
+      "id": "PO-131",
+      "vendor_id": "v-kestrel",
+      "currency": "EUR",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-133",
+      "vendor_id": "v-larch",
+      "currency": "USD",
+      "amount_cents": 4083047
+    },
+    {
+      "id": "PO-134",
+      "vendor_id": "v-larch",
+      "currency": "USD",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-136",
+      "vendor_id": "v-moss",
+      "currency": "GBP",
+      "amount_cents": 4064593
+    },
+    {
+      "id": "PO-137",
+      "vendor_id": "v-moss",
+      "currency": "GBP",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-139",
+      "vendor_id": "v-nettle",
+      "currency": "EUR",
+      "amount_cents": 4030419
+    },
+    {
+      "id": "PO-140",
+      "vendor_id": "v-nettle",
+      "currency": "EUR",
+      "amount_cents": 45000
+    },
+    {
+      "id": "PO-142",
+      "vendor_id": "v-osier",
+      "currency": "USD",
+      "amount_cents": 4007162
+    },
+    {
+      "id": "PO-143",
+      "vendor_id": "v-osier",
+      "currency": "USD",
+      "amount_cents": 45000
+    }
+  ]
+}

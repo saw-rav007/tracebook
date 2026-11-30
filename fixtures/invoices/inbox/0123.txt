@@ -1,0 +1,18 @@
+From: billing@elm.example
+Subject: Accounts payable invoice attachment 0123.txt
+Date: 2026-11-30T09:03:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Elm Dispatch Goods (fictional)
+Document: NB-0123
+Dated: 2026-11-02
+Denomination: EUR
+
+Items:
+- Packing sleeves: 5 × EUR 16.54 = EUR 82.70
+- Dispatch supplies: 1 × EUR 1,199.76 = EUR 1,199.76
+
+Net amount: EUR 1,282.46
+Sales tax: EUR 243.67
+Grand total: EUR 1,526.13
+Purchase order: PO-114

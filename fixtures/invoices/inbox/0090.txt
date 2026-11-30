@@ -1,0 +1,18 @@
+From: billing@heath.example
+Subject: Accounts payable invoice attachment 0090.txt
+Date: 2026-11-30T09:30:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Supplier: Heath Packing Supply (fictional)
+Invoice #: NB-0090
+Issued: 25/11/2026
+Billing currency: EUR
+
+Items:
+Packing sleeves; Qty: 3; Unit: 11.37; Amount: 34.11
+Dispatch supplies; Qty: 1; Unit: 942.03; Amount: 942.03
+
+Net: 976.14
+VAT: 185.47
+Amount due: 1161.61
+Order: PO-123

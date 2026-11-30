@@ -1,0 +1,18 @@
+From: billing@heath.example
+Subject: Accounts payable invoice attachment 0003.txt
+Date: 2026-11-30T09:03:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Heath Packing Supply (fictional)
+Document: NB-0003
+Dated: 2026-11-21
+Denomination: EUR
+
+Items:
+- Packing sleeves: 3 × EUR 11.52 = EUR 34.56
+- Dispatch supplies: 1 × EUR 263.80 = EUR 263.80
+
+Net amount: EUR 298.36
+Sales tax: EUR 56.69
+Grand total: EUR 355.05
+Purchase order: PO-123

@@ -1,0 +1,20 @@
+From: billing@moss.example
+Subject: Accounts payable invoice attachment 0020.txt
+Date: 2026-11-30T09:20:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Vendor: Moss Office Goods (fictional)
+Invoice number: NB-0020
+Invoice date: 2026-11-20
+Currency: GBP
+
+Items:
+Packing sleeves
+  4 @ £14.29 -> £57.16
+Dispatch supplies
+  1 @ £396.60 -> £396.60
+
+Subtotal: £453.76
+Tax: £90.75
+Total: £544.51
+PO reference: PO-136

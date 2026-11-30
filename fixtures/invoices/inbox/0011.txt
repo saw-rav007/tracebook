@@ -1,0 +1,18 @@
+From: billing@dovetail.example
+Subject: Accounts payable invoice attachment 0011.txt
+Date: 2026-11-30T09:11:00Z
+
+Invoice for Northbeam Supplies (fictional)
+Bill from: Dovetail Bench Supply (fictional)
+Document: NB-0011
+Dated: 2026-11-19
+Denomination: GBP
+
+Items:
+- Packing sleeves: 4 × GBP 13.89 = GBP 55.56
+- Dispatch supplies: 1 × GBP 326.63 = GBP 326.63
+
+Net amount: GBP 382.19
+Sales tax: GBP 76.44
+Grand total: GBP 458.63
+Purchase order: PO-109
