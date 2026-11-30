@@ -43,10 +43,10 @@ test('approve and post a queued invoice whose blocking checks pass', async ({ pa
   await page.getByRole('button', { name: 'Approve', exact: true }).click();
   const post = page.getByRole('button', { name: 'Post to AP ledger' });
   // Approval rechecks the current ledger and can uncover a new flag since intake.
-  const approval = page.getByRole('alert').or(post);
+  const approval = page.locator('#main-content').getByRole('alert').or(post);
   await expect(approval).toBeVisible();
-  if (await page.getByRole('alert').isVisible()) {
-    await expect(page.getByRole('alert')).toHaveText(/Acknowledge the flagged checks/);
+  if (await page.locator('#main-content').getByRole('alert').isVisible()) {
+    await expect(page.locator('#main-content').getByRole('alert')).toHaveText(/Acknowledge the flagged checks/);
     await acknowledgeFlags(page);
     await page.getByRole('button', { name: 'Approve', exact: true }).click();
   }
@@ -62,7 +62,7 @@ test('refuse approval of proposed values that fail a blocking check', async ({ p
     .getByRole('link', { name: /^nb-inv-/ }).click();
   await acknowledgeFlags(page);
   await page.getByRole('button', { name: 'Approve', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText(/Approval refused by code/);
+  await expect(page.locator('#main-content').getByRole('alert')).toHaveText(/Approval refused by code/);
   await expect(page.getByRole('listitem').filter({ hasText: /Blocked.*subtotal \+ tax = .+, total says / })).toBeVisible();
 });
 
