@@ -17,3 +17,12 @@
   if lost, regenerate from ARCHITECTURE.md slices. Then `scripts/render-proof.mjs`, honesty pass on
   README/RUNBOOK/CASE_STUDY (drafts written, numbers pending), HANDOFF update, final commit.
 - **Blockers:** Claude/Codex usage windows (coordinator schedules resume). Nothing else.
+
+## 2026-11-30 spec change (coordinator, user-approved)
+- Demo is now the **Northbeam Supplies AP invoice-intake agent** (replaces Fairway). SPEC.md item 6,
+  /demo, /review, /scorecard, A9–A12 and new proof metrics; ARCHITECTURE.md Demo section, slice 7.
+- Old Fairway slice-7 prompt discarded. On resume: read the new Demo section, write a fresh slice-7
+  prompt for Codex (fixtures generator, mock extractor, UI, SDK wiring); lead writes the checks,
+  `postInvoice` path and scorecard metric logic. Slice 8/10 prompts must be re-checked against the
+  new screens and metrics (they still mention Fairway, /decisions filters by outcome, etc.).
+- Still paused until the coordinator resumes this session.
