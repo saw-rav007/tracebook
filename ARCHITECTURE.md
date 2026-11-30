@@ -133,3 +133,10 @@ signatures with node:crypto). [lead] owns `verify.mjs` and the manifest format.
   hash, and refuses unless the approval's `human_review` event (same approval id + values hash) is
   already in the chain. Every attempt is traced (`tool_call` before, `output` after, refusals too).
   Demo tenant renamed `northbeam-demo` / `tbk_northbeam_demo`.
+- 2026-11-30: Coordinator approved the posting details above with two tightenings, both enforced and
+  tested: (a) the approval is bound to the exact approved values: `ap_approvals.values_sha256` =
+  SHA-256(JCS(approved values)), recomputed by `postInvoice` from the values being posted, refused
+  as `values_tampered` on mismatch (test: owner-level edit of a field after approval); (b) the
+  approval stores the specific flag codes it acknowledges; a flag that appears only when
+  `postInvoice` re-runs the checks is refused as `flags_not_acknowledged` (test: a same-amount
+  invoice posted between approval and posting).

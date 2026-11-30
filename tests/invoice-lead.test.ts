@@ -268,6 +268,39 @@ describe('approval and posting', () => {
     }
   });
 
+  it('approval is bound to its values: a field changed after approval (owner-level edit) is refused', async () => {
+    const { db, pg, base } = await setup();
+    try {
+      const a = await createApproval(db, { ...base, decisionId: 'd1', reviewer: 'r1', values: inv() });
+      if (!a.ok) throw new Error('approval expected');
+      // The trigger refuses this for the app role; an owner can bypass triggers, so simulate that.
+      await db.transaction(async (tx) => {
+        await tx.execute(sql`SET LOCAL session_replication_role = replica`);
+        await tx.execute(sql`UPDATE ap_approvals SET approved_values = jsonb_set(approved_values, '{po_ref}', '"PO-9"') WHERE approval_id = ${a.approvalId}`);
+      });
+      expect(await postInvoice(db, a.approvalId, base)).toMatchObject({ status: 'refused', reason: 'values_tampered' });
+      expect(rows(await db.execute(sql`SELECT * FROM ap_postings`))).toHaveLength(0);
+    } finally {
+      await pg.close();
+    }
+  });
+
+  it('a flag that appears only at posting time (not acknowledged in the approval) is refused', async () => {
+    const { db, pg, base } = await setup();
+    try {
+      // X approved while clean (no flags acknowledged).
+      const x = await createApproval(db, { ...base, decisionId: 'dx', reviewer: 'r1', values: inv() });
+      // Y: same vendor and total, 10 days apart, approved and posted first.
+      const y = await createApproval(db, { ...base, decisionId: 'dy', reviewer: 'r1', values: inv({ invoice_no: 'A-150', date: '2026-11-12' }) });
+      if (!x.ok || !y.ok) throw new Error('approvals expected');
+      expect(x.report.flags).toEqual([]);
+      expect((await postInvoice(db, y.approvalId, base)).status).toBe('posted');
+      expect(await postInvoice(db, x.approvalId, base)).toMatchObject({ status: 'refused', reason: 'flags_not_acknowledged', blocking: ['duplicate_amount_date'] });
+    } finally {
+      await pg.close();
+    }
+  });
+
   it('concurrent posts of two approvals for the same invoice commit exactly one', async () => {
     const { db, pg, base } = await setup();
     try {
