@@ -25,7 +25,7 @@ async function initializeApp(): Promise<App> {
   await registerSigningKey(db, signingKey);
   await ensureTenant(db, {
     ...DEMO_TENANT,
-    hash_salt: process.env.DEMO_TENANT_HASH_SALT ?? 'fairway-demo-salt-v1',
+    hash_salt: process.env.DEMO_TENANT_HASH_SALT ?? 'northbeam-demo-salt-v1',
     redaction_rules: [],
   });
   return { db, signingKey };

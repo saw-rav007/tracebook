@@ -121,3 +121,15 @@ signatures with node:crypto). [lead] owns `verify.mjs` and the manifest format.
   revealing timestamp staleness and applies the per-key rate limit after authentication (a
   pre-auth limiter per client address bounds unauthenticated load).
 - 2026-11-30: **Demo switched from loan pre-screen to auditable invoice intake** (coordinator, from `research/agentic-usp.md`). Chain, ingest, SDK and export are unchanged; only slice 7 and proof metrics A9–A12 are new.
+- 2026-11-30: **Invoice posting details (lead, inside the approved Demo design)**: migration
+  `0002_invoice_ap.sql` adds `ap_approvals` (single-use: `used_at` NULL→time once, otherwise
+  immutable), `ap_postings` (UNIQUE tenant+`vendor:invoice_no`, UNIQUE approval_id) and `ap_entries`
+  (Dr expense / Cr accounts_payable; a deferred constraint trigger requires debits = credits =
+  total at commit); postings and entries are append-only by trigger. Checks have severity
+  **block** (never postable) or **flag** (review; postable only if the approval acknowledges it);
+  the only flag is "same vendor + amount within 30 days". `createApproval` refuses to issue an id
+  for blocked values. `postInvoice` re-runs all checks on the approved values inside one
+  transaction under `pg_advisory_xact_lock(hashtext('ap:'||tenant))`, verifies the stored values
+  hash, and refuses unless the approval's `human_review` event (same approval id + values hash) is
+  already in the chain. Every attempt is traced (`tool_call` before, `output` after, refusals too).
+  Demo tenant renamed `northbeam-demo` / `tbk_northbeam_demo`.

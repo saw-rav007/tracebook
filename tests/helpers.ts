@@ -30,7 +30,7 @@ export function prepared(overrides: Partial<PreparedEvent> = {}): PreparedEvent 
   return {
     decision_id: `dec-${Math.floor(counter / 5)}`,
     kind: 'input',
-    system_id: 'fairway-prescreen',
+    system_id: 'northbeam-ap-intake',
     system_version: '1.0.0',
     actor: 'system',
     model: null,

@@ -14,6 +14,9 @@ it("migrates an empty PGlite database and stores schema rows", async () => {
       ORDER BY table_name
     `);
     expect(rows.map((row) => row.table_name)).toEqual([
+      "ap_approvals",
+      "ap_entries",
+      "ap_postings",
       "checkpoints",
       "events",
       "signing_keys",
@@ -23,14 +26,14 @@ it("migrates an empty PGlite database and stores schema rows", async () => {
     const [tenant] = await db
       .insert(tenants)
       .values({
-        id: "fairway-demo",
-        name: "Fairway Demo",
+        id: "northbeam-demo",
+        name: "Northbeam Demo",
         api_key_id: "test-api-key-id",
         hmac_secret_ref: "test-secret-ref",
         hash_salt: "test-salt",
       })
       .returning();
-    expect(tenant).toMatchObject({ id: "fairway-demo", redaction_rules: [] });
+    expect(tenant).toMatchObject({ id: "northbeam-demo", redaction_rules: [] });
     expect(tenant.created_at).toBeInstanceOf(Date);
 
     const [signingKey] = await db

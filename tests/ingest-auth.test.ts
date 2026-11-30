@@ -108,21 +108,21 @@ it('shares initialization and serves public checkpoints from the routes', async 
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-TB-Key': 'tbk_fairway_demo',
+        'X-TB-Key': 'tbk_northbeam_demo',
         'X-TB-Timestamp': timestamp,
         'X-TB-Signature': signRequest(secret, timestamp, body),
       },
       body,
     }));
     expect(response.status).toBe(200);
-    const checkpoint = await checkpointHead(db, 'fairway-demo', signingKey);
+    const checkpoint = await checkpointHead(db, 'northbeam-demo', signingKey);
     expect(checkpoint).toMatchObject({ seq: 1 });
 
     const publicResponse = await GET(new Request('http://localhost/api/v1/checkpoints'));
     expect(publicResponse.status).toBe(200);
     expect(publicResponse.headers.get('Cache-Control')).toBe('no-store');
     expect(await publicResponse.json()).toEqual({
-      tenant: 'fairway-demo',
+      tenant: 'northbeam-demo',
       checkpoints: [checkpoint],
       public_keys: [{ key_id: signingKey.keyId, public_key_spki: signingKey.publicKeySpki }],
     });

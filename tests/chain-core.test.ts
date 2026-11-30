@@ -24,7 +24,7 @@ function contents(n: number): ChainContent[] {
     seq: i + 1,
     decision_id: `d-${Math.floor(i / 5)}`,
     kind: 'input',
-    system_id: 'fairway',
+    system_id: 'northbeam',
     system_version: '1.0.0',
     actor: 'system',
     model: null,

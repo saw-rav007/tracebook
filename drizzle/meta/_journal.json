@@ -15,6 +15,13 @@
       "when": 1796006393423,
       "tag": "0001_append_only",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796006400000,
+      "tag": "0002_invoice_ap",
+      "breakpoints": true
     }
   ]
 }

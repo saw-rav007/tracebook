@@ -3,9 +3,9 @@ import type { SqlRunner } from '@/lib/chain/store';
 import { getTenantRules } from '@/lib/ingest/redact';
 
 export const DEMO_TENANT = {
-  id: 'fairway-demo',
-  name: 'Fairway Lending (fictional)',
-  api_key_id: 'tbk_fairway_demo',
+  id: 'northbeam-demo',
+  name: 'Northbeam Supplies (fictional)',
+  api_key_id: 'tbk_northbeam_demo',
   hmac_secret_ref: 'env:DEMO_TENANT_HMAC_SECRET',
 };
 
