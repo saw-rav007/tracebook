@@ -24,6 +24,7 @@ import {
   type ChainContent,
   type ChainRow,
   type Checkpoint,
+  type PublicKeyEntry,
   type SigningKey,
 } from './core';
 
@@ -297,7 +298,11 @@ export interface SuiteSummary {
   ms: number;
 }
 
-export function runTamperSuite(opts: { cases: number; seed: number }): SuiteSummary {
+/** A verifier with verifyChain's contract; lets the suite also run against the standalone verify.mjs. */
+export type Verifier = (rows: ChainRow[], cps: Checkpoint[], pub: PublicKeyEntry[], opts: { tenantId: string }) => { ok: boolean; kind?: string; firstBadSeq?: number };
+
+export function runTamperSuite(opts: { cases: number; seed: number; verifier?: Verifier }): SuiteSummary {
+  const verifier: Verifier = opts.verifier ?? verifyChain;
   const t0 = performance.now();
   const r = rng(opts.seed);
   const key = freshKey();
@@ -311,13 +316,13 @@ export function runTamperSuite(opts: { cases: number; seed: number }): SuiteSumm
     // Every 10th fixture is also checked untouched: a verifier that always says "broken" fails here.
     if (id % 10 === 0) {
       controlCases++;
-      if (!verifyChain(f.rows, f.checkpoints, pub, { tenantId: TENANT }).ok) controlFalsePositives++;
+      if (!verifier(f.rows, f.checkpoints, pub, { tenantId: TENANT }).ok) controlFalsePositives++;
     }
     const attack = ATTACKS[(id - 1) % ATTACKS.length]!; // balanced coverage
     const c = applyAttack(attack, f, r);
     if (!c) continue;
-    const v = verifyChain(c.rows, c.checkpoints, pub, { tenantId: TENANT });
-    const got = v.ok ? { ok: true } : { ok: false, kind: v.kind, firstBadSeq: v.firstBadSeq };
+    const v = verifier(c.rows, c.checkpoints, pub, { tenantId: TENANT });
+    const got = v.ok ? { ok: true } : { ok: false, kind: v.kind as BreakKind, firstBadSeq: v.firstBadSeq };
     results.push({
       id,
       attack,
