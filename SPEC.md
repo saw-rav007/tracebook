@@ -1,6 +1,7 @@
 # TraceBook: SPEC
 
-**Concept build** by Shipwright Labs. Pillars: **Data integrity + Security**. Port 3103.
+**Concept build** by Shipwright Labs. Pillars: **Data integrity + Security** (+ performance).
+Port 3103. Positioning: **AI agents you can audit** (see `../../research/positioning.md`).
 
 ## The problem it proves we solve
 Teams shipping AI features increasingly have to show *what the system did and why*: which
@@ -22,10 +23,15 @@ anyone can verify offline.
 4. **Viewer**: search decisions, timeline per decision, human-override diffs, chain status.
 5. **Evidence pack export**: a zip with events (JSONL), chain proofs, checkpoints, public key,
    a standalone `verify.mjs` (no dependencies) and an Art. 12 / 26 / 50 mapping table.
-6. **Demo traffic source**: "Fairway Lending pre-screen assistant" (fictional), a mock-LLM
-   assistant that pre-screens synthetic loan enquiries (credit scoring is an Annex III high-risk
-   area, which makes the example realistic) and logs every step through the SDK, including
-   human reviewer overrides.
+6. **Demo agent: auditable invoice intake** for "Northbeam Supplies" accounts payable (fictional).
+   Replaces the earlier loan pre-screen (decision 2026-11-30, from `research/agentic-usp.md`:
+   invoice intake is one of the strongest real buyer signals). A replayed synthetic mailbox of
+   invoices → the mock-LLM agent **proposes** structured fields with evidence spans → **application
+   code** validates (line items sum, tax, total, currency, duplicate vendor+invoice number, vendor
+   allowlist, PO match, amount limits) → mismatches go to a **review queue**; a human approves, edits
+   or rejects → only approved, reconciled records are **posted** (idempotently) to a synthetic AP
+   ledger. Every step is recorded through the SDK into the tamper-evident log. The agent can never
+   post on its own: posting is a code path that requires an approval record.
 
 ## Event model (v1)
 `decision_id, tenant, system_id, system_version, kind: input|retrieval|model_call|tool_call|output|human_review|disclosure, actor (system|user|reviewer pseudonym), model {provider, name, version, params}, payload (redacted), payload_sha256 (of unredacted, salted per tenant), occurred_at, idempotency_key`.
@@ -34,7 +40,9 @@ anyone can verify offline.
 | Screen | Purpose |
 |---|---|
 | `/` | What TraceBook is, headline proof numbers, honesty/legal note |
-| `/demo` | Run the Fairway pre-screen on synthetic enquiries; reviewer can override |
+| `/demo` | Replay the synthetic inbox; watch proposals, checks and postings stream in |
+| `/review` | Review queue: evidence beside each proposed field, approve / edit / reject, reasons shown |
+| `/scorecard` | Agent release scorecard (from `proof/proof.json`): rates with denominators, seed, model, commit |
 | `/decisions` | Search/filter (system, outcome, overridden, date) |
 | `/decisions/[id]` | Timeline: input → retrieval → model call → output → human review, with diffs |
 | `/integrity` | Chain head, checkpoints, "Verify now", demo tamper toggle → break shown at seq N |
@@ -55,10 +63,22 @@ anyone can verify offline.
 - A7 Ingest throughput ≥ 1,000 events/s batched on PGlite on this laptop; p95 single-event
   ingest < 50 ms.
 - A8 Lighthouse mobile median ≥ 95, accessibility 100.
+- A9 **Invalid or unauthorised postings committed = 0** across the declared scenario set
+  (≥ 60 scenarios: wrong totals, tax errors, duplicates, unknown vendor, over-limit, injected
+  instructions inside the invoice text, tampered PO, replayed approval).
+- A10 **Valid invoices processed correctly ≥ 95%** of the declared valid set (so refusing
+  everything can't pass), with exact denominators published.
+- A11 Duplicate postings after full replay of the inbox = 0; 100% of attempted postings have a
+  trace (proposal, checks, approval, posting) in the chain.
+- A12 p95 processing time per invoice (excluding human wait) and cost per accepted invoice are
+  measured and published; the mock model is labelled and its cost reported as an estimate from
+  token counts at a stated price table, never as real spend.
 
 ## Proof (`domain`)
 `tamperCases`, `tamperDetected`, `checkpointForgeryDetected`, `exportVerifies`,
-`ingestEventsPerSec`, `ingestP95Ms`, `redactionTests`, `eventsInDemoDataset`.
+`ingestEventsPerSec`, `ingestP95Ms`, `redactionTests`, `eventsInDemoDataset`,
+`invalidPostingsCommitted`, `invalidScenariosTested`, `validProcessedCorrectly`, `validTested`,
+`duplicatePostingsAfterReplay`, `traceCoverage`, `invoiceP95Ms`, `costPerAcceptedInvoiceEstimate`.
 
 ## Out of scope
 Real model calls by default; multi-region storage; formal legal mapping beyond the table;
