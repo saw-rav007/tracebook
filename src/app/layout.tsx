@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const navigation = [
-  { href: "/demo", label: "Demo" },
+  { href: '/demo', label: 'Demo' },
   { href: '/review', label: 'Review' },
   { href: '/scorecard', label: 'Scorecard' },
-  { href: "/decisions", label: "Decisions" },
-  { href: "/integrity", label: "Integrity" },
-  { href: "/export", label: "Export" },
-  { href: "/docs", label: "Docs" },
+  { href: '/decisions', label: 'Decisions' },
+  { href: '/integrity', label: 'Integrity' },
+  { href: '/export', label: 'Export' },
+  { href: '/docs', label: 'Docs' },
 ];
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -32,14 +32,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <header className="border-b border-line bg-surface">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-10 gap-y-3 px-6 py-5">
-            <Link href="/" className="text-lg font-semibold text-ink hover:underline">
+            <Link href="/" prefetch={false} className="text-lg font-semibold text-ink hover:underline">
               TraceBook
             </Link>
             <nav aria-label="Main">
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted">
                 {navigation.map(({ href, label }) => (
                   <li key={href}>
-                    <Link href={href} className="inline-block py-1 hover:text-accent hover:underline">
+                    <Link href={href} prefetch={false} className="inline-block py-1 hover:text-accent hover:underline">
                       {label}
                     </Link>
                   </li>

@@ -265,7 +265,7 @@ export function verifyChain(
   }
 
   const lastGoodSeq = expected - 1;
-  const lastRowSeq = rows.length ? Math.max(...rows.map((r) => r.seq)) : startSeq - 1;
+  const lastRowSeq = rows.reduce((m, r) => (r.seq > m ? r.seq : m), startSeq - 1); // no spread: large chains
 
   let cpBreak: Break | null = null;
   const consider = (b: Break) => {

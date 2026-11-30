@@ -131,6 +131,16 @@ describe('checkpoints', () => {
     expect((await readCheckpoints(db, T)).map((c) => c.seq)).toEqual([60, 120]);
   });
 
+  it('signs the first checkpoint hourly even if the chain was never sealed', async () => {
+    const { db, key } = await freshDb();
+    const policy = { everyEvents: 500, maxAgeMs: 3_600_000 };
+    await appendEvents(db, T, [prepared()], { key, policy });
+    expect(await readCheckpoints(db, T)).toHaveLength(0);
+    const later = () => new Date(Date.now() + 2 * 3_600_000);
+    await appendEvents(db, T, [prepared()], { key, policy, now: later });
+    expect((await readCheckpoints(db, T)).map((c) => c.seq)).toEqual([2]);
+  });
+
   it('signs hourly when traffic is light', async () => {
     const { db, key } = await freshDb();
     let t = Date.UTC(2026, 10, 30, 8);

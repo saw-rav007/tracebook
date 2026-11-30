@@ -95,6 +95,16 @@ async function lastCheckpoint(db: SqlRunner, tenantId: string) {
   return c ? { seq: Number(c.seq), signedAt: c.signed_at } : null;
 }
 
+/** received_at of the tenant's first event (ms), so a chain that was never sealed still gets an hourly checkpoint. */
+async function firstReceivedMs(db: SqlRunner, tenantId: string, fallback: Date): Promise<number> {
+  const [r] = rowsOf<{ at: string | null }>(
+    await db.execute(sql`
+      SELECT to_char(received_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS at
+      FROM events WHERE tenant_id = ${tenantId} AND seq = 1`),
+  );
+  return r?.at ? Date.parse(r.at) : fallback.getTime();
+}
+
 async function insertCheckpoint(db: SqlRunner, cp: Checkpoint) {
   await db.execute(sql`
     INSERT INTO checkpoints (tenant_id, seq, head_hash, signed_at, key_id, signature)
@@ -162,7 +172,7 @@ export async function appendEvents(
       const due =
         seq - (last?.seq ?? 0) >= policy.everyEvents ||
         (last !== null && t.getTime() - Date.parse(last.signedAt) >= policy.maxAgeMs) ||
-        (last === null && policy.maxAgeMs === 0);
+        (last === null && t.getTime() - (await firstReceivedMs(tx, tenantId, t)) >= policy.maxAgeMs);
       if (due) {
         checkpoint = signCheckpoint(opts.key, { tenant_id: tenantId, seq, head_hash: toHex(prev), signed_at: t.toISOString() });
         await insertCheckpoint(tx, checkpoint);

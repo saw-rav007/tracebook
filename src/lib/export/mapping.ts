@@ -19,7 +19,11 @@ export function mappingMarkdown(p: {
   const last = p.events.at(-1)?.occurred_at ?? 'n/a';
   const k = (name: string) => p.byKind[name] ?? 0;
   const overrides = p.events.filter(
-    (e) => e.kind === 'human_review' && typeof e.payload === 'object' && e.payload !== null && 'overridden' in e.payload && (e.payload as { overridden?: unknown }).overridden === true,
+    (e) => {
+      if (e.kind !== 'human_review' || typeof e.payload !== 'object' || e.payload === null || Array.isArray(e.payload)) return false;
+      const pl = e.payload as { overridden?: unknown; changed_fields?: unknown };
+      return pl.overridden === true || (Array.isArray(pl.changed_fields) && pl.changed_fields.length > 0);
+    },
   ).length;
   return `# Evidence pack: EU AI Act mapping (concept build)
 

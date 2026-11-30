@@ -289,7 +289,7 @@ export function verifyChain(rows, checkpoints, keys, opts) {
     checked++;
   }
   const lastGoodSeq = expected - 1;
-  const lastRowSeq = rows.length ? Math.max(...rows.map((r) => r.seq)) : startSeq - 1;
+  const lastRowSeq = rows.reduce((m, r) => (r.seq > m ? r.seq : m), startSeq - 1); // no spread: large chains
   let cpBreak = null;
   const consider = (b) => {
     if (!cpBreak || b.firstBadSeq < cpBreak.firstBadSeq) cpBreak = b;
