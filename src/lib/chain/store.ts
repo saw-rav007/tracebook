@@ -228,7 +228,7 @@ const ISO = (col: string) => sql.raw(`to_char(${col} AT TIME ZONE 'UTC', 'YYYY-M
 export async function readEvents(
   db: SqlRunner,
   tenantId: string,
-  range: { fromSeq?: number; toSeq?: number; decisionId?: string } = {},
+  range: { fromSeq?: number; toSeq?: number; decisionId?: string; systemId?: string } = {},
 ): Promise<StoredEvent[]> {
   const rows = rowsOf<RawEvent>(
     await db.execute(sql`
@@ -238,6 +238,7 @@ export async function readEvents(
       WHERE tenant_id = ${tenantId}
         AND seq >= ${range.fromSeq ?? 1} AND seq <= ${range.toSeq ?? Number.MAX_SAFE_INTEGER}
         ${range.decisionId ? sql`AND decision_id = ${range.decisionId}` : sql``}
+        ${range.systemId ? sql`AND system_id = ${range.systemId}` : sql``}
       ORDER BY seq`),
   );
   return rows.map((r) => ({

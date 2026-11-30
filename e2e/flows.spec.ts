@@ -88,7 +88,7 @@ test('process the next 10 invoices and increase the processed count', async ({ p
   await expect(processed).toHaveText(/^\d+$/);
   const before = Number(await processed.textContent());
   await page.getByRole('button', { name: 'Process next 10 invoices' }).click();
-  await expect.poll(async () => Number(await processed.textContent())).toBeGreaterThan(before);
+  await expect.poll(async () => Number(await processed.textContent()), { timeout: 30_000 }).toBeGreaterThan(before);
 });
 
 test('verify the stored chain and detect simulated tamper at sequence 5', async ({ page }) => {

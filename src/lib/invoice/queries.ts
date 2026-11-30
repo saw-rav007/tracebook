@@ -31,8 +31,8 @@ type ReadyInvoice = IntakeDecision & {
 };
 
 async function readInvoiceEvents(db: SqlRunner, decisionId?: string) {
-  return (await readEvents(db, DEMO_TENANT.id, { decisionId })).filter((event) =>
-    event.system_id === POSTING_SYSTEM.id && scenariosByDecision.has(event.decision_id),
+  return (await readEvents(db, DEMO_TENANT.id, { decisionId, systemId: POSTING_SYSTEM.id })).filter((event) =>
+    scenariosByDecision.has(event.decision_id),
   );
 }
 
