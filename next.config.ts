@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // PGlite loads its wasm/data files from its own package dir; bundling breaks those paths.
+  serverExternalPackages: ["@electric-sql/pglite"],
   async headers() {
     return [
       {
