@@ -9,7 +9,7 @@ const tracebook = createTraceBook({
   endpoint: 'http://localhost:3103/api/v1/events',
   keyId: process.env.TRACEBOOK_KEY_ID!,
   secret: process.env.TRACEBOOK_HMAC_SECRET!,
-  systemId: 'fairway-prescreen',
+  systemId: 'northbeam-ap-intake',
   systemVersion: '1.0.0',
   onError(error) {
     console.error('TraceBook delivery failed', error.code);
@@ -29,7 +29,7 @@ const result = await tracebook.withTrace(
   async () => ({ recommendation: 'review' }),
   {
     input: { example: true },
-    model: { provider: 'mock', name: 'prescreen', version: '1', params: {} },
+    model: { provider: 'mock', name: 'invoice-extractor', version: '1', params: {} },
   },
 );
 

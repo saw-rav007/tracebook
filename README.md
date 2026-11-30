@@ -1,8 +1,8 @@
 # TraceBook (concept build)
 
 A tamper-evident, append-only decision log for AI features, with evidence packs anyone can verify
-offline. Built by Shipwright Labs as a **concept build**: "Fairway Lending" is fictional and every
-record is synthetic.
+offline. Built by Shipwright Labs as a **concept build**: "Northbeam Supplies" and all its vendors
+are fictional, every record is synthetic and the AI extractor is a deterministic mock model.
 
 > **Not legal advice.** TraceBook helps you *produce evidence* about what an AI system did. It does
 > not certify that anything complies with the EU AI Act or any other law.
@@ -23,7 +23,7 @@ standalone `verify.mjs` (no dependencies, no network) checks end to end. Change 
 ## Architecture
 ```mermaid
 flowchart LR
-  subgraph App["Your AI feature (here: Fairway pre-screen, mock LLM)"]
+  subgraph App["Your AI feature (here: Northbeam AP invoice intake, mock LLM)"]
     SDK["@tracebook/sdk<br/>record() / withTrace()<br/>batch 50 or 1 s, retries,<br/>idempotency keys, HMAC"]
   end
   SDK -- "POST /api/v1/events<br/>X-TB-Key, X-TB-Timestamp,<br/>X-TB-Signature (±300 s)" --> Ingest
@@ -56,6 +56,19 @@ Key design choices:
   `payload_sha256` is a salted hash of the unredacted payload so the data owner can later prove a
   copy matches.
 
+## The demo: an auditable invoice-intake agent
+Northbeam Supplies (fictional) receives invoices by email. A mock-LLM agent **proposes** structured
+fields (vendor, number, date, currency, lines, subtotal, tax, total, PO) with the evidence span for
+each; **application code** checks them in integer cents (line maths, lines = subtotal, subtotal + tax
+= total, tax rate allowed for the vendor, vendor allowlist, currency, PO exists / same vendor / amount
+within PO remaining, per-vendor limit, duplicate vendor + invoice number, same amount within 30 days);
+a human approves, edits or rejects on `/review`; only `postInvoice` writes the synthetic AP ledger,
+and only with a single-use approval that is already in the chain and bound to the exact approved
+values, with every check re-run inside the posting transaction. Invoice text that tells the AI to
+"approve" changes the model's opinion, never the checks. `npm run scorecard` replays the whole inbox
+with a scripted reviewer that also tries to approve every invalid invoice, then publishes A9–A12
+with denominators on `/scorecard`.
+
 ## Stated limits (read these before relying on it)
 - **Tampering after the last checkpoint is caught only by a signed head taken earlier and held
   elsewhere.** An attacker with database-owner rights who rewrites events newer than the latest
@@ -74,13 +87,20 @@ Key design choices:
   not prevented.
 - An evidence pack proves integrity only against a key you trust: pin it with `--expect-key`.
 - Pattern-based redaction misses free-text personal data such as names or addresses.
+- A posting commits before its result event is recorded. If ingest fails between the two, the
+  posting exists without its result event (the approval prerequisite is still enforced, and the
+  scorecard's trace coverage would show the gap).
+- The extractor is a deterministic mock with deliberate errors; its cost is an *estimate* from token
+  counts at a stated price table, not real spend. Accuracy of a real model was not measured.
+- Invoice checks catch arithmetic, policy and duplicate problems; they cannot tell that a
+  well-formed invoice from an allowlisted vendor is fraudulent. That is what human review is for.
 
 ## Run it
 Requirements: Node 22, npm. No API keys, no external services (PGlite runs Postgres in-process).
 ```bash
 npm ci
 npm run keys      # generates .env.local (Ed25519 signing key + demo HMAC secret), gitignored
-npm run seed      # optional: the app also seeds the synthetic Fairway dataset on first request
+npm run seed      # optional: replays the synthetic Northbeam inbox and approves/posts a sample
 npm run dev       # http://localhost:3103
 ```
 | Command | What it does |
@@ -93,7 +113,7 @@ npm run dev       # http://localhost:3103
 
 Verify a pack yourself: download one from `/export`, then in any folder:
 ```bash
-node verify.mjs tracebook-fairway-demo-….zip --expect-key <key id shown on /export>
+node verify.mjs tracebook-northbeam-demo-….zip --expect-key <key id shown on /export>
 ```
 
 ## Proof
@@ -112,7 +132,8 @@ src/lib/canonical.ts     RFC 8785 JCS
 src/lib/chain/           chain core, DB writer/reader, tamper suite
 src/lib/ingest/          HMAC auth, zod schema, redaction, rate limit, handler
 src/lib/export/          evidence pack builder, MAPPING.md, standalone verify.mjs
-src/lib/demo, llm/       Fairway pre-screen (synthetic enquiries, mock rule-based LLM)
+src/lib/invoice, llm/    Northbeam invoice intake: checks, approvals, AP posting, scorecard; mock extractor
+fixtures/invoices/       ~200 synthetic invoice emails + labelled scenarios (scripts/gen-invoices.mjs)
 drizzle/                 migrations incl. append-only triggers
 scripts/                 keys, seed, tamper suite, ingest bench, proof
 ```

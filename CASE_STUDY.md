@@ -1,13 +1,15 @@
 # Case study: TraceBook (concept build)
 
-**Shipwright Labs concept build.** No client commissioned this. "Fairway Lending" is fictional and
-every record is synthetic. Not legal advice.
+**Shipwright Labs concept build.** No client commissioned this. "Northbeam Supplies" and its vendors
+are fictional, every record is synthetic and the AI is a mock model. Not legal advice.
 
 ## Problem
-Companies adding AI to decisions people care about (here: pre-screening loan enquiries, an
-Annex III "high-risk" area under the EU AI Act) are asked to show what the system did: the input,
-the documents it retrieved, the model and parameters, the output, the disclosure shown to the
-person, and whether a human overrode it. The Act expects automatic logging (Art. 12), deployer log
+Companies letting AI agents act on money (here: an accounts-payable agent that reads invoice
+emails and proposes postings) are asked to show what the agent did: the input, the model and
+parameters, what it proposed, which checks ran, who approved, what was posted, and that the agent
+could not post on its own. Invoice intake is usually not an Annex III "high-risk" use under the
+EU AI Act; the same evidence trail serves finance controls and audit, and is the pattern a
+high-risk system needs. The Act expects automatic logging (Art. 12), deployer log
 retention of at least six months (Art. 26(6)) and AI-interaction disclosure (Art. 50, from
 2 August 2026). Typical application logs can be edited by anyone with database access and can't
 be handed to an outsider with any guarantee that they are complete and unchanged.
@@ -22,6 +24,11 @@ be handed to an outsider with any guarantee that they are complete and unchanged
   checkpoints.
 - A viewer (decision timelines with human-override diffs, chain status, a simulated tamper demo)
   and an evidence-pack export whose standalone `verify.mjs` checks everything offline.
+- The demo agent: mock extraction with evidence spans, deterministic checks in integer cents, a
+  review queue, single-use approvals bound to the approved values, and one posting path that
+  re-checks everything and refuses without a traced approval. A scorecard replays ~200 labelled
+  synthetic invoices (78 invalid across 13 types, including prompt injection) and publishes the
+  rates with denominators.
 
 ## Proof
 <!-- PROOF:START -->
@@ -37,5 +44,7 @@ _Numbers are filled from `proof/proof.json` after `npm run proof`._
 - An evidence pack proves integrity only against a signing key you trust: pin the key id obtained
   out of band (`--expect-key`).
 - Pattern-based redaction misses free-text personal data such as names and addresses.
+- The extractor is a mock: the scorecard proves the *controls* (nothing invalid gets posted, valid
+  invoices go through), not the extraction accuracy of any real model. Cost is an estimate.
 - Measured on one laptop with PGlite (Postgres compiled to WebAssembly, in-process). Neon
   production performance and the Vercel deployment were not measured or verified.
