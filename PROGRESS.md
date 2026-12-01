@@ -32,7 +32,7 @@
 - Done [lead]: `src/lib/invoice/{types,checks,posting,scorecard}.ts`, migration `0002_invoice_ap.sql`,
   `tests/invoice-lead.test.ts` (26 tests: every check, approvals, postInvoice refusals incl. crafted
   rows, DB guards, balance trigger, concurrency, scorecard math). Tenant renamed `northbeam-demo`.
-  Decision log updated. Commit 51b888e.
+  Decision log updated. Commit 92164dc.
 - In progress: slice 7 [codex] (fixtures generator, mock extractor, pipeline, /demo, /review,
   /scorecard, scripts/scorecard.mjs). Prompt in session scratchpad `slice7.txt`.
 - Next: review slice 7, rewrite slice 8/10 prompts for Northbeam (routes from slice 7), run them,
@@ -44,7 +44,7 @@
   attempt and compares full approved values, PGlite kept out of the Next bundle (500s in prod),
   invoice queries filter by system in SQL, first hourly checkpoint without a prior one, seed leaves
   18 emails for the demo button, bench honours 429 Retry-After.
-- Gate: `npm ci`, lint, typecheck, 208 unit tests, 16/16 e2e, `npm run proof` green at 6a7c98e;
+- Gate: `npm ci`, lint, typecheck, 208 unit tests, 16/16 e2e, `npm run proof` green at 1a45508;
   `node ../_tools/validate-proof.mjs` valid. Proof tables rendered into README and CASE_STUDY.
 - Not verified: Neon/Vercel production path (no live DB, user deploys later); real-model accuracy
   (mock extractor only). One earlier proof run had the ingest bench exit 1 with the message lost;
