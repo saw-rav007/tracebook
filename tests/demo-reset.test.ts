@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { getApp, resetAppCache } from '@/lib/app';
@@ -81,3 +81,34 @@ it('accepts only a matching configured reset token', () => {
   expect(matchesResetToken(token, undefined)).toBe(false);
   expect(matchesResetToken('', '')).toBe(false);
 });
+
+it('bulk-loads a locally built demo into an empty database byte for byte, chain still verifying', async () => {
+  // As in deployment, one configured key signs both the local build and the target.
+  vi.stubEnv('TRACEBOOK_SIGNING_KEY', generateKeyPairSync('ed25519').privateKey.export({ format: 'der', type: 'pkcs8' }).toString('base64'));
+  const { buildDemoLocally, loadDemoRows } = await import('@/lib/demo/transfer');
+  const { tables } = await buildDemoLocally();
+  const { db, pg } = createMemoryDb();
+  try {
+    await migrateDb(db, 'pglite');
+    // The app registers the key and tenant on the target first; the load must tolerate that.
+    await withDbHandle({ driver: 'pglite', db }, async () => {
+      resetAppCache();
+      await getApp();
+      await loadDemoRows(db as never, tables);
+      // signing_keys/tenants were created by the target itself (own created_at); everything else must match exactly.
+      for (const [table, json] of Object.entries(tables).filter(([name]) => name !== 'signing_keys' && name !== 'tenants')) {
+        const order = table === 'events' || table === 'checkpoints' ? ' ORDER BY seq' : '';
+        const { rows } = await db.execute(sql.raw(
+          `SELECT coalesce(jsonb_agg(to_jsonb(t)${order}), '[]'::jsonb)::text AS j FROM ${table} t`)) as { rows: { j: string }[] };
+        expect(rows[0].j, table).toBe(json);
+      }
+      const verified = await verifyStoredChain(db as never, DEMO_TENANT.id);
+      if (!verified.ok) throw new Error(verified.detail);
+      expect(verified.headSeq).toBe((JSON.parse(tables.events) as unknown[]).length);
+      expect(verified.checkpointsChecked).toBeGreaterThan(0);
+    });
+  } finally {
+    resetAppCache();
+    await pg.close();
+  }
+}, 180_000);

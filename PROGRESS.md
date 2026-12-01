@@ -60,3 +60,4 @@
 - The five reset and token tests, lint, and typecheck passed.
 - **UNTESTED on real Netlify/Neon.** Playwright and proof runs were outside this launch-prep check.
 - Deploy: `deploy/provision.json` (Neon roles, env, seed + `npm run db:grant` as owner). Signing key = Ed25519 PKCS#8 DER base64 (no PEM).
+- Remote seed/reset: build the demo in memory, bulk-load per table in one transaction (`src/lib/demo/transfer.ts`); `seed --remote` now wipes + reloads, safe to re-run. Untested on real Neon.

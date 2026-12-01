@@ -7,6 +7,7 @@ import { getSigningKey } from '../keys';
 import { DEMO_TENANT } from '../tenants';
 import { grantAppRole } from './grants';
 import { seedDemo } from './seed';
+import { seedDemoFast } from './transfer';
 
 async function rebuildDemo(): Promise<string> {
   const db: TxDb = getDbHandle().db;
@@ -43,7 +44,8 @@ async function rebuildDemo(): Promise<string> {
   if (appRole) {
     await grantAppRole(db, appRole);
   }
-  return seedDemo();
+  // Over a network database, per-event round trips take many minutes: build locally, load in bulk.
+  return getDbHandle().driver === 'pglite' ? seedDemo() : seedDemoFast(db);
 }
 
 export async function resetDemo({ databaseUrl }: { databaseUrl?: string } = {}): Promise<string> {

@@ -11,11 +11,18 @@ if (remote) {
 }
 
 const { getDbHandle } = await import('../src/lib/db/client');
-const { seedDemo } = await import('../src/lib/demo/seed');
 const handle = getDbHandle();
 
 try {
-  console.log(await seedDemo());
+  if (remote) {
+    // Wipes the demo schema (refuses foreign tenants), migrates, builds locally and bulk-loads.
+    // Safe to re-run on a partially seeded database.
+    const { resetDemo } = await import('../src/lib/demo/reset');
+    console.log(await resetDemo());
+  } else {
+    const { seedDemo } = await import('../src/lib/demo/seed');
+    console.log(await seedDemo());
+  }
 } finally {
   if (handle.driver === 'pglite') await handle.db.$client.close();
   else await handle.db.$client.end();
