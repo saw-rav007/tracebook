@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // PGlite loads its wasm/data files from its own package dir; bundling breaks those paths.
-  serverExternalPackages: ["@electric-sql/pglite"],
+  // PGlite loads wasm/data from its package dir; bundling `ws` mangles its optional bufferutil shim (b.mask is not a function) and kills the Neon WebSocket driver. Keep all three external.
+  serverExternalPackages: ["@electric-sql/pglite", "ws", "@neondatabase/serverless"],
   outputFileTracingIncludes: {
     "/*": ["./drizzle/**/*", "./src/lib/export/verify.mjs", "./fixtures/invoices/inbox/**/*"],
     "/": ["./proof/proof.json"],

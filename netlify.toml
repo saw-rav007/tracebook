@@ -10,5 +10,5 @@
 
 [functions]
   node_bundler = "esbuild"
-  external_node_modules = ["@electric-sql/pglite", "ws"]
+  external_node_modules = ["@electric-sql/pglite", "ws", "@neondatabase/serverless"]
   included_files = ["drizzle/**", "src/lib/export/verify.mjs", "fixtures/invoices/inbox/**"]
