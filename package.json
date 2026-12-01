@@ -14,6 +14,7 @@
     "test": "vitest run",
     "e2e": "node ../_tools/heavy-lock.mjs -- playwright test",
     "seed": "tsx scripts/seed.ts",
+    "db:grant": "tsx scripts/grant.ts",
     "keys": "node scripts/keys.mjs",
     "scorecard": "tsx scripts/scorecard.mjs",
     "proof": "node ../_tools/heavy-lock.mjs -- node scripts/proof.mjs",

@@ -5,6 +5,7 @@ import { createNeonDb, getDbHandle, withDbHandle } from '../db/client';
 import { runDemoMutation } from '../invoice/pipeline';
 import { getSigningKey } from '../keys';
 import { DEMO_TENANT } from '../tenants';
+import { grantAppRole } from './grants';
 import { seedDemo } from './seed';
 
 async function rebuildDemo(): Promise<string> {
@@ -40,14 +41,7 @@ async function rebuildDemo(): Promise<string> {
   resetAppCache();
   await getApp(); // Reapply migrations and register the demo tenant and signing key.
   if (appRole) {
-    const role = sql.identifier(appRole);
-    await db.transaction(async (tx) => {
-      await tx.execute(sql`GRANT USAGE ON SCHEMA public TO ${role}`);
-      await tx.execute(sql`
-        GRANT SELECT, INSERT ON tenants, events, checkpoints, signing_keys, ap_approvals, ap_postings, ap_entries TO ${role}
-      `);
-      await tx.execute(sql`GRANT UPDATE (used_at) ON ap_approvals TO ${role}`);
-    });
+    await grantAppRole(db, appRole);
   }
   return seedDemo();
 }

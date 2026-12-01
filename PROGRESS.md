@@ -59,3 +59,4 @@
   test. Added local reset and token tests and a Playwright walkthrough test.
 - The five reset and token tests, lint, and typecheck passed.
 - **UNTESTED on real Netlify/Neon.** Playwright and proof runs were outside this launch-prep check.
+- Deploy: `deploy/provision.json` (Neon roles, env, seed + `npm run db:grant` as owner). Signing key = Ed25519 PKCS#8 DER base64 (no PEM).
